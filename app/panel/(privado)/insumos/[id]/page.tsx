@@ -5,7 +5,7 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import { insumos } from "@/lib/db/schema";
 import { desactivarInsumo, editarInsumo } from "../actions";
-import styles from "../insumos.module.css";
+import styles from "@/app/panel/(privado)/comun.module.css";
 export const metadata: Metadata = { title: "Editar insumo — Panel Benn Aura" };
 export default async function EditarInsumo({
   params,

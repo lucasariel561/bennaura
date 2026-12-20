@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { comprasInsumos, insumos } from "@/lib/db/schema";
 import { costosPorUnidad } from "@/lib/negocio/costos";
 import { formatoPesos } from "@/lib/negocio/dinero";
-import styles from "./insumos.module.css";
+import styles from "@/app/panel/(privado)/comun.module.css";
 export const metadata: Metadata = { title: "Insumos — Panel Benn Aura" };
 
 export default async function InsumosPage({

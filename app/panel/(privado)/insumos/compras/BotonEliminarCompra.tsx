@@ -1,6 +1,6 @@
 "use client";
 import { useFormStatus } from "react-dom";
-import styles from "../insumos.module.css";
+import styles from "@/app/panel/(privado)/comun.module.css";
 export function BotonEliminarCompra({
   cantidad,
   unidad,

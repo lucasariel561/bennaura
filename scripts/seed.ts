@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { and, eq } from "drizzle-orm";
+import { slugificar } from "@/lib/negocio/texto";
 import {
   ajustes,
   aromas,
@@ -15,15 +16,6 @@ if (existsSync(".env.local")) {
   process.loadEnvFile?.(".env.local");
 } else if (existsSync(".env")) {
   process.loadEnvFile?.(".env");
-}
-
-function slugificar(texto: string): string {
-  return texto
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
 }
 
 const TIPOS_INICIALES = [

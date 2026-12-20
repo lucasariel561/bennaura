@@ -1,0 +1,138 @@
+import { and, asc, eq, like } from "drizzle-orm";
+import type { Metadata } from "next";
+import Link from "next/link";
+import comun from "@/app/panel/(privado)/comun.module.css";
+import { db } from "@/lib/db";
+import { fotos, productos, tipos } from "@/lib/db/schema";
+import { formatoPesos } from "@/lib/negocio/dinero";
+import styles from "./productos.module.css";
+
+export const metadata: Metadata = { title: "Productos — Panel Benn Aura" };
+
+export default async function ProductosPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; tipo?: string; aviso?: string }>;
+}) {
+  const { q = "", tipo = "", aviso } = await searchParams;
+  const tipoId = Number(tipo);
+
+  const condiciones = [eq(productos.activo, true)];
+  if (q.trim()) condiciones.push(like(productos.nombre, `%${q.trim()}%`));
+  if (Number.isInteger(tipoId) && tipoId > 0) condiciones.push(eq(productos.tipoId, tipoId));
+
+  const [lista, listaTipos, listaFotos] = await Promise.all([
+    db
+      .select({
+        id: productos.id,
+        nombre: productos.nombre,
+        tipo: tipos.nombre,
+        precioVenta: productos.precioVenta,
+        stock: productos.stock,
+        visible: productos.visible,
+      })
+      .from(productos)
+      .innerJoin(tipos, eq(productos.tipoId, tipos.id))
+      .where(and(...condiciones))
+      .orderBy(asc(productos.nombre)),
+    db.select().from(tipos).orderBy(asc(tipos.orden), asc(tipos.nombre)),
+    db
+      .select({ productoId: fotos.productoId, url: fotos.url, orden: fotos.orden })
+      .from(fotos)
+      .orderBy(asc(fotos.orden), asc(fotos.id)),
+  ]);
+
+  // La portada es la primera foto de cada producto.
+  const portadas = new Map<number, string>();
+  for (const foto of listaFotos) {
+    if (foto.productoId !== null && !portadas.has(foto.productoId)) {
+      portadas.set(foto.productoId, foto.url);
+    }
+  }
+
+  return (
+    <div className={comun.contenedor}>
+      <header>
+        <div>
+          <h1>Productos</h1>
+          <p>Lo que se ve en el catálogo, con su receta y su costo.</p>
+        </div>
+        <Link className={comun.boton} href="/panel/productos/nuevo">
+          Nuevo producto
+        </Link>
+      </header>
+
+      {aviso ? <p className={comun.aviso}>{aviso}</p> : null}
+
+      <form className={styles.filtros} role="search">
+        <label>
+          Buscar
+          <input name="q" defaultValue={q} placeholder="Nombre del producto" />
+        </label>
+        <label>
+          Tipo
+          <select name="tipo" defaultValue={tipo}>
+            <option value="">Todos</option>
+            {listaTipos.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.nombre}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button className={comun.botonSecundario}>Filtrar</button>
+      </form>
+
+      {lista.length === 0 ? (
+        <p className={comun.vacio}>
+          {q || tipo
+            ? "No hay productos que coincidan con la búsqueda."
+            : "Todavía no cargaste productos."}
+        </p>
+      ) : (
+        <div className={comun.tabla}>
+          <table>
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>Nombre</th>
+                <th>Tipo</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>En el sitio</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {lista.map((producto) => {
+                const portada = portadas.get(producto.id);
+                return (
+                  <tr key={producto.id}>
+                    <td>
+                      {portada ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img className={styles.miniatura} src={portada} alt="" />
+                      ) : (
+                        <span className={styles.sinFoto} aria-label="Sin foto" />
+                      )}
+                    </td>
+                    <td>{producto.nombre}</td>
+                    <td>{producto.tipo}</td>
+                    <td>{formatoPesos(producto.precioVenta)}</td>
+                    <td className={producto.stock < 0 ? comun.bajo : ""}>
+                      {producto.stock}
+                    </td>
+                    <td>{producto.visible ? "Visible" : "Oculto"}</td>
+                    <td>
+                      <Link href={`/panel/productos/${producto.id}`}>Editar</Link>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}

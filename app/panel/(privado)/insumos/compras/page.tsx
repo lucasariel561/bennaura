@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { comprasInsumos, insumos } from "@/lib/db/schema";
 import { formatoPesos, hoyMendoza } from "@/lib/negocio/dinero";
 import { borrarCompra, guardarCompra } from "../actions";
-import styles from "../insumos.module.css";
+import styles from "@/app/panel/(privado)/comun.module.css";
 import { BotonEliminarCompra } from "./BotonEliminarCompra";
 
 export const metadata: Metadata = {

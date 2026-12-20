@@ -1,0 +1,183 @@
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.filtros label,
+.campo {
+  display: grid;
+  gap: 5px;
+  color: var(--suave);
+  font-size: 13px;
+}
+.filtros input,
+.filtros select,
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 9px;
+  border: 1px solid #e6dccd;
+  border-radius: 8px;
+  background: var(--blanco);
+  font: inherit;
+  color: var(--tinta);
+}
+.campo textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+.campo [aria-invalid="true"] {
+  border-color: #b4533f;
+}
+.error {
+  color: #8b3324;
+  font-size: 13px;
+}
+.ayuda {
+  color: var(--suave);
+  font-size: 12.5px;
+}
+
+.miniatura,
+.sinFoto {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.sinFoto {
+  background: var(--arena);
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.caja {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #e6dccd;
+  border-radius: 10px;
+}
+.caja h2 {
+  font-size: 20px;
+}
+.dosColumnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.casillas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.casillas legend {
+  margin-bottom: 6px;
+  color: var(--suave);
+  font-size: 13px;
+}
+.casillas label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.receta {
+  display: grid;
+  gap: 8px;
+}
+.filaReceta {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f1eadf;
+}
+.filaReceta select {
+  grid-column: 1 / -1;
+}
+.margen {
+  width: 80px;
+  padding: 6px 8px;
+  border: 1px solid #e6dccd;
+  border-radius: 8px;
+  background: var(--blanco);
+  font: inherit;
+  color: var(--tinta);
+  text-align: right;
+}
+.filaReceta select,
+.filaReceta input {
+  padding: 8px;
+  border: 1px solid #e6dccd;
+  border-radius: 8px;
+  background: var(--blanco);
+  font: inherit;
+  color: var(--tinta);
+}
+.unidad {
+  color: var(--suave);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.numeros {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.numeros div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.numeros dt {
+  color: var(--suave);
+}
+.numeros dd {
+  margin: 0;
+  font-weight: 600;
+}
+.faltan {
+  padding: 10px 12px;
+  background: #f3e3c7;
+  border-radius: 8px;
+  color: #6e4e1e;
+  font-size: 13.5px;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.produccion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+
+@media (max-width: 860px) {
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .dosColumnas {
+    grid-template-columns: 1fr;
+  }
+}

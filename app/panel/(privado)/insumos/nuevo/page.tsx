@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { guardarInsumo } from "../actions";
-import styles from "../insumos.module.css";
+import styles from "@/app/panel/(privado)/comun.module.css";
 export const metadata: Metadata = { title: "Nuevo insumo — Panel Benn Aura" };
 export default async function NuevoInsumo({
   searchParams,

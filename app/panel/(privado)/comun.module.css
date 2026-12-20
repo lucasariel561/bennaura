@@ -22,7 +22,10 @@
   border-radius: 999px;
   background: var(--choco);
   color: var(--blanco);
+  font: inherit;
   font-weight: 500;
+  border: 0;
+  cursor: pointer;
 }
 .acciones {
   margin: 12px 0;
