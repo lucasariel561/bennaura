@@ -1,0 +1,20 @@
+import { describe, expect, it } from "vitest";
+import { formatoPesos, hoyMendoza } from "@/lib/negocio/dinero";
+
+describe("formatoPesos", () => {
+  it("formatea montos enteros y con decimales en pesos argentinos", () => {
+    expect(formatoPesos(15000)).toBe("$15.000");
+    expect(formatoPesos(5500)).toBe("$5.500");
+    expect(formatoPesos(1234.5)).toBe("$1.234,50");
+    expect(formatoPesos(0)).toBe("$0");
+  });
+});
+
+describe("hoyMendoza", () => {
+  it("devuelve la fecha AAAA-MM-DD en zona America/Argentina/Mendoza", () => {
+    // 2026-12-21 02:30 UTC todavía es 20/12 en Mendoza (UTC−3)
+    expect(hoyMendoza(new Date("2026-12-21T02:30:00Z"))).toBe("2026-12-20");
+    expect(hoyMendoza(new Date("2026-12-21T03:30:00Z"))).toBe("2026-12-21");
+    expect(hoyMendoza()).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+});

@@ -1,0 +1,30 @@
+const formatoEntero = new Intl.NumberFormat("es-AR", {
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0,
+});
+
+const formatoDecimal = new Intl.NumberFormat("es-AR", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+const formatoFechaMendoza = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Argentina/Mendoza",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+export function formatoPesos(valor: number): string {
+  const redondeado = Math.round(valor * 100) / 100;
+  const signo = redondeado < 0 ? "-" : "";
+  const absoluto = Math.abs(redondeado);
+  const numero = Number.isInteger(absoluto)
+    ? formatoEntero.format(absoluto)
+    : formatoDecimal.format(absoluto);
+  return `${signo}$${numero}`;
+}
+
+export function hoyMendoza(ahora: Date = new Date()): string {
+  return formatoFechaMendoza.format(ahora);
+}

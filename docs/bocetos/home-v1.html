@@ -1,0 +1,203 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="v3" viewBox="0 0 60 70">
+      <rect x="10" y="22" width="40" height="44" rx="5" fill="currentColor" opacity=".16"/>
+      <rect x="10" y="22" width="40" height="44" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <rect x="12" y="40" width="36" height="15" fill="currentColor" opacity=".22"/>
+      <g transform="translate(30 20)">
+        <ellipse rx="9" ry="3.4" fill="#D8BFC0"/><ellipse rx="3.4" ry="9" transform="rotate(30)" fill="#D8BFC0"/>
+        <ellipse rx="3.4" ry="9" transform="rotate(-30)" fill="#D8BFC0"/><ellipse rx="3.4" ry="9" transform="rotate(90)" fill="#cfa9ab"/>
+        <circle r="2.6" fill="#F6F1E9"/>
+      </g>
+    </symbol>
+    <symbol id="logo" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="31" fill="#E9DFD0"/>
+      <path d="M16 46c-6-8-6-20 1-28" fill="none" stroke="#92947A" stroke-width="1.2"/>
+      <path d="M48 46c6-8 6-20-1-28" fill="none" stroke="#92947A" stroke-width="1.2"/>
+      <g fill="#92947A"><ellipse cx="13" cy="26" rx="1.6" ry="3.4" transform="rotate(-25 13 26)"/><ellipse cx="12" cy="34" rx="1.6" ry="3.4" transform="rotate(-10 12 34)"/><ellipse cx="51" cy="26" rx="1.6" ry="3.4" transform="rotate(25 51 26)"/><ellipse cx="52" cy="34" rx="1.6" ry="3.4" transform="rotate(10 52 34)"/></g>
+      <g fill="#a493c0"><circle cx="17" cy="16" r="1.4"/><circle cx="15" cy="20" r="1.4"/><circle cx="19" cy="12" r="1.3"/></g>
+      <text x="25" y="33" font-family="Gilda Display,serif" font-size="15" fill="#72513F">B</text>
+      <text x="31" y="44" font-family="Gilda Display,serif" font-size="15" fill="#72513F">A</text>
+    </symbol>
+  </defs>
+</svg>
+
+<style>
+  .ba{--arena:#E9DFD0;--crema:#F6F1E9;--blanco:#FCFAF6;--choco:#72513F;--oliva:#92947A;--rosa:#D8BFC0;--tinta:#4A3529;--oliva-t:#666850;
+      background:var(--blanco);color:var(--tinta);font-family:'Figtree',sans-serif;border-radius:12px;overflow:hidden;font-size:15px}
+  .ba ::selection{background:var(--rosa);color:var(--tinta)}
+  .ba h2,.ba h3,.ba h5{font-family:'Gilda Display',serif;font-weight:400;color:var(--choco);margin:0}
+  .ba a{color:inherit;text-decoration:none}
+  .ba .btn{display:inline-block;border:1px solid var(--choco);color:var(--choco);padding:11px 22px;border-radius:999px;font-size:14px;font-weight:500;transition:background .5s,color .5s}
+  .ba .btn:hover{background:var(--choco);color:var(--blanco)}
+  .ba .btn:focus-visible,.ba .vot:focus-visible,.ba .caja:focus-visible{outline:2px solid var(--oliva);outline-offset:3px}
+  .ba .foto{background:linear-gradient(160deg,#efe4d4,#e2d2bd);display:grid;place-items:center;color:#6f5a49;font-size:12.5px;position:relative;overflow:hidden}
+  .ba .foto span{background:#fcfaf6cc;padding:4px 10px;border-radius:20px}
+
+  /* toggle logo lado */
+  .ba .tg{display:flex;justify-content:flex-end;padding:8px 28px 0;font-size:12.5px;color:#6f5a49;gap:6px;align-items:center}
+  .ba header{display:flex;align-items:center;gap:20px;padding:14px 28px 18px;border-bottom:1px solid var(--arena)}
+  .ba #lado:checked ~ header{flex-direction:row-reverse}
+  .ba .marca{display:flex;align-items:center;gap:10px;flex:none}
+  .ba .marca svg{width:46px;height:46px}
+  .ba .marca b{font-family:'Gilda Display',serif;font-weight:400;font-size:19px;color:var(--choco);letter-spacing:.06em}
+  .ba nav{display:flex;gap:16px;font-size:13.5px;flex:1;justify-content:center;white-space:nowrap}
+  .ba nav a{padding:4px 0;border-bottom:1px solid transparent;transition:border-color .4s}
+  .ba nav a:hover,.ba nav a.act{border-color:var(--oliva)}
+  .ba .ped{font-size:14px;display:flex;align-items:center;gap:6px;flex:none}
+  .ba .ped i{font-style:normal;background:var(--arena);border-radius:20px;padding:1px 8px;font-size:12.5px}
+
+  .ba .hero{display:grid;grid-template-columns:1fr 1.15fr;min-height:400px}
+  .ba .hero .txt{padding:64px 40px 48px 28px;display:flex;flex-direction:column;justify-content:center}
+  .ba .hero .linea{font-size:13.5px;color:var(--oliva-t);margin:14px 0 0;letter-spacing:.04em}
+  .ba .hero h2{font-size:52px;line-height:1.04}
+  .ba .hero p{font-size:16px;line-height:1.65;max-width:34ch;margin:18px 0 28px;color:#5c4636}
+  .ba .hero .foto{min-height:400px}
+
+  .ba section{padding:72px 28px}
+  .ba .tit{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+  .ba .tit h3{font-size:34px;line-height:1.1}
+  .ba .tit p{max-width:40ch;margin:8px 0 0;line-height:1.6;color:#5c4636}
+  .ba .tit a{font-size:14px;color:var(--choco);border-bottom:1px solid var(--rosa);padding-bottom:2px}
+
+  .ba .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .ba .cat .foto{aspect-ratio:4/5;border-radius:8px}
+  .ba .cat b{display:block;font-family:'Gilda Display',serif;font-weight:400;font-size:19px;color:var(--choco);margin-top:12px}
+  .ba .cat .foto{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .ba .cat:hover .foto{transform:scale(1.025)}
+
+  /* candelario */
+  .ba .int{background:var(--crema)}
+  .ba .grada{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 18px;padding:10px 40px 0}
+  .ba .vot{text-align:center;cursor:pointer;position:relative;padding-top:22px;border-radius:8px}
+  .ba .vot svg{width:84px;height:98px;color:var(--oliva);transition:color .8s}
+  .ba .vot b{display:block;font-family:'Gilda Display',serif;font-weight:400;font-size:18px;color:var(--choco);margin-top:6px}
+  .ba .vot small{display:block;font-size:13px;color:#6a5444;margin-top:2px;opacity:0;transform:translateY(4px);transition:opacity .7s,transform .7s}
+  .ba .vot .fl{position:absolute;left:50%;top:6px;width:10px;height:16px;margin-left:-5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6dc,#f2b969 55%,#d9824a);opacity:0;transform:scale(.3);transform-origin:50% 100%;transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .ba .vot .halo{position:absolute;left:50%;top:-6px;width:90px;height:90px;margin-left:-45px;border-radius:50%;background:radial-gradient(circle,#f2c98a55,transparent 65%);opacity:0;transition:opacity 1s}
+  .ba .vot.on .fl,.ba .vot:hover .fl,.ba .vot:focus-visible .fl{opacity:1;transform:scale(1);animation:tit3 2.4s ease-in-out .8s infinite}
+  .ba .vot.on .halo,.ba .vot:hover .halo,.ba .vot:focus-visible .halo{opacity:1}
+  .ba .vot.on svg,.ba .vot:hover svg,.ba .vot:focus-visible svg{color:var(--choco)}
+  .ba .vot.on small,.ba .vot:hover small,.ba .vot:focus-visible small{opacity:1;transform:none}
+  @keyframes tit3{50%{transform:scale(1.06,.95) rotate(2deg)}}
+
+  /* cajas */
+  .ba .cajas{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .ba .vot,.ba .caja{color:inherit;text-decoration:none;display:block}
+  .ba .caja{cursor:pointer;border-radius:8px}
+  .ba .caja .esc{height:190px;position:relative;margin:0 6px}
+  .ba .caja .cajon{position:absolute;inset:16px 14px;background:var(--crema);border:1px solid var(--arena);border-radius:4px;display:flex;align-items:center;justify-content:center;gap:4px;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+  .ba .caja .cajon svg{width:46px;height:54px;color:var(--oliva)}
+  .ba .caja .tapa{position:absolute;inset:0;background:var(--arena);border-radius:6px;padding:22px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transition:transform 1s cubic-bezier(.2,.8,.2,1);box-shadow:0 14px 30px -12px #72513f55}
+  .ba .caja .tapa svg{width:38px;height:38px;margin-bottom:10px}
+  .ba .caja .tapa h5{font-size:22px}
+  .ba .caja .tapa small{font-size:12.5px;color:#6a5444;margin-top:4px}
+  .ba .caja.on .tapa,.ba .caja:hover .tapa,.ba .caja:focus-visible .tapa{transform:translateX(-56%) rotate(-2deg)}
+  .ba .caja.on .cajon,.ba .caja:hover .cajon,.ba .caja:focus-visible .cajon{transform:translateX(18%)}
+  .ba .caja p{margin:16px 6px 0;font-size:14px;line-height:1.55;color:#5c4636}
+
+  /* aromas */
+  .ba .aro{display:flex;flex-wrap:wrap;gap:10px}
+  .ba .aro a{border:1px solid var(--arena);background:var(--blanco);padding:10px 16px;border-radius:999px;font-size:14px;transition:border-color .5s,background .5s}
+  .ba .aro a:hover{border-color:var(--oliva);background:var(--crema)}
+  .ba .aro a em{font-style:normal;color:var(--oliva-t);margin-left:6px;font-size:13px}
+
+  .ba footer{background:var(--arena);padding:40px 28px 28px;display:grid;grid-template-columns:1.2fr 2fr;gap:30px;font-size:14px}
+  .ba footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 20px}
+  .ba footer a:hover{color:var(--choco);text-decoration:underline;text-underline-offset:3px}
+  .ba footer .marca{align-items:flex-start;flex-direction:column}
+  .ba footer .marca span{color:#6a5444;font-size:13.5px;line-height:1.5}
+
+  @media (prefers-reduced-motion:reduce){.ba *{transition:none!important;animation:none!important}}
+</style>
+
+<h2>Así quedaría el inicio de Benn Aura</h2>
+<p class="subtitle">Con la paleta, el menú y los textos de Sabrina. Pasá el mouse por las velas de "Velas con intención" (se encienden) y por las cajas de "Boxes y regalos" (se abren). Los recuadros de "foto real" son lugares para las fotos que suban ellas.</p>
+
+<div class="mockup"><div class="mockup-body" style="padding:0">
+<div class="ba">
+  <input type="checkbox" id="lado" hidden>
+  <label class="tg" for="lado">Probar el logo a la derecha ⇄</label>
+  <header>
+    <a class="marca" href="#"><svg><use href="#logo"/></svg><b>BENN AURA</b></a>
+    <nav><a class="act">Inicio</a><a>Catálogo</a><a>Aromas</a><a>Colecciones</a><a>Promociones</a><a>Personalizados</a><a>Contacto</a></nav>
+    <a class="ped btn" style="padding:8px 16px">Escribinos por WhatsApp</a>
+  </header>
+
+  <div class="hero">
+    <div class="txt">
+      <h2>El arte de crear momentos.</h2>
+      <p class="linea">Aromas · Intenciones · Regalos</p>
+      <p>Velas artesanales creadas para acompañar tus espacios, despertar emociones y transformar pequeños momentos en experiencias especiales.</p>
+      <div><a class="btn">Explorá Benn Aura</a></div>
+    </div>
+    <div class="foto"><span>Foto real grande · vela encendida con flores</span></div>
+  </div>
+
+  <section>
+    <div class="tit"><div><h3>Explorá Benn Aura</h3></div><a>Ver todo el catálogo</a></div>
+    <div class="cats">
+      <a class="cat"><div class="foto"><span>foto real</span></div><b>Velas aromáticas</b></a>
+      <a class="cat"><div class="foto"><span>foto real</span></div><b>Velas decorativas</b></a>
+      <a class="cat"><div class="foto"><span>foto real</span></div><b>Boxes y regalos</b></a>
+      <a class="cat"><div class="foto"><span>foto real</span></div><b>Velas con intención</b></a>
+    </div>
+  </section>
+
+  <section class="int">
+    <div class="tit"><div><h3>Velas con intención</h3><p>Cada una guarda un deseo. Elegí la tuya y encendela.</p></div><a>Ver todas</a></div>
+    <div class="grada">
+      <a class="vot" href="#ir"><span class="halo"></span><span class="fl"></span><svg><use href="#v3"/></svg><b>Paz</b><small>Ver velas</small></a>
+      <a class="vot" href="#ir"><span class="halo"></span><span class="fl"></span><svg><use href="#v3"/></svg><b>Amor</b><small>Ver velas</small></a>
+      <a class="vot" href="#ir"><span class="halo"></span><span class="fl"></span><svg><use href="#v3"/></svg><b>Salud</b><small>Ver velas</small></a>
+      <a class="vot" href="#ir"><span class="halo"></span><span class="fl"></span><svg><use href="#v3"/></svg><b>Prosperidad</b><small>Ver velas</small></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="tit"><div><h3>Boxes y regalos</h3><p>Abrí cada caja para ver qué trae.</p></div><a>Ver boxes</a></div>
+    <div class="cajas">
+      <a class="caja" href="#ir"><div class="esc"><div class="cajon"><svg><use href="#v3"/></svg><svg><use href="#v3"/></svg><svg><use href="#v3"/></svg></div><div class="tapa"><svg><use href="#logo"/></svg><h5>Box Encanto</h5><small>Copo, arbolito y galletita</small></div></div><p>$15.000</p></a>
+      <a class="caja" href="#ir"><div class="esc"><div class="cajon"><svg><use href="#v3"/></svg><svg><use href="#v3"/></svg><svg><use href="#v3"/></svg></div><div class="tapa"><svg><use href="#logo"/></svg><h5>Aura Abundancia</h5><small>3 frascos: Paz, Amor y Salud</small></div></div><p>$15.000</p></a>
+      <a class="caja" href="#ir"><div class="esc"><div class="cajon"><svg><use href="#v3"/></svg><svg><use href="#v3"/></svg><svg><use href="#v3"/></svg></div><div class="tapa"><svg><use href="#logo"/></svg><h5>Box Arcoíris</h5><small>3 velas arcoíris</small></div></div><p>$15.000</p></a>
+    </div>
+  </section>
+
+  <section class="int">
+    <div class="tit"><div><h3>Encontrá tu aroma.</h3><p>Cada fragancia tiene una personalidad. Elegí la que acompañe tu momento.</p></div></div>
+    <div class="aro">
+      <a>Coco limón</a><a>Manzana canela</a><a>Mango maracuyá</a><a>Reina de la noche</a><a>Flores blancas y pera</a><a>Vainilla café</a><a>Coco vainilla</a><a>Lavanda</a><a>Caramelo</a><a>Naranja pimienta</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="marca"><svg style="width:52px;height:52px"><use href="#logo"/></svg><b>BENN AURA</b><span>Velas artesanales · Mendoza</span></div>
+    <div class="cols"><a>Nuestra esencia</a><a>Cuidados de las velas</a><a>Preguntas frecuentes</a><a>Opiniones</a><a>Medios de pago</a><a>Envíos y entregas</a><a>Instagram</a></div>
+  </footer>
+</div>
+</div></div>
+
+<style>.ir{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#72513F;color:#F6F1E9;font:14px Figtree,sans-serif;padding:10px 18px;border-radius:999px;z-index:99}</style>
+<script>
+// Toque en celular: primero la animación, después navega.
+document.querySelectorAll('.ba .vot, .ba .caja').forEach(el => el.addEventListener('click', e => {
+  e.preventDefault();
+  if (el.classList.contains('on')) return;
+  el.classList.add('on');
+  // Compu (hay mouse): la animación ya se vio con el hover, navega directo.
+  // Celular (sin hover): el toque anima y navega cuando termina.
+  const directo = matchMedia('(hover: hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const espera = directo ? 0 : 1000;
+  setTimeout(() => {
+    // En la web real esto es: location.href = el.href
+    const t = document.createElement('div');
+    t.className = 'ir';
+    t.textContent = 'Ahora te llevaría a «' + el.querySelector('b, h5').textContent + '»';
+    document.body.append(t);
+    setTimeout(() => { t.remove(); el.classList.remove('on'); }, 1800);
+  }, espera);
+}));
+</script>
