@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatoPesos, hoyMendoza } from "@/lib/negocio/dinero";
+import { formatoPesos, hoyMendoza, nombreMes } from "@/lib/negocio/dinero";
 
 describe("formatoPesos", () => {
   it("formatea montos enteros y con decimales en pesos argentinos", () => {
@@ -16,5 +16,12 @@ describe("hoyMendoza", () => {
     expect(hoyMendoza(new Date("2026-12-21T02:30:00Z"))).toBe("2026-12-20");
     expect(hoyMendoza(new Date("2026-12-21T03:30:00Z"))).toBe("2026-12-21");
     expect(hoyMendoza()).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+});
+
+describe("nombreMes", () => {
+  it("nombra el mes sin desplazarlo por la zona horaria", () => {
+    expect(nombreMes("2026-12")).toBe("Diciembre de 2026");
+    expect(nombreMes("2027-01")).toBe("Enero de 2027");
   });
 });

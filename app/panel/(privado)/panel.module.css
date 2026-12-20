@@ -1,0 +1,20 @@
+.panel {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--blanco);
+}
+
+.contenido {
+  min-width: 0;
+}
+
+@media (max-width: 700px) {
+  .panel {
+    display: block;
+  }
+
+  .contenido {
+    padding-bottom: 76px;
+  }
+}

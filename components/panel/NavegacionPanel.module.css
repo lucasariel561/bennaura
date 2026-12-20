@@ -1,0 +1,115 @@
+.lateral {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  min-height: 100vh;
+  padding: 22px 12px;
+  background: var(--crema);
+  border-right: 1px solid #e6dccd;
+}
+
+.marca {
+  display: block;
+  margin: 0 10px 19px;
+  color: var(--choco);
+  font-family: var(--fuente-titulo), serif;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+
+.navegacion {
+  display: grid;
+  gap: 3px;
+}
+
+.enlace {
+  display: grid;
+  gap: 5px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: var(--suave);
+  font-size: 14px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.enlace:hover {
+  background: #efe6d8;
+  color: var(--choco);
+}
+
+.enlace[aria-current="page"] {
+  background: var(--blanco);
+  box-shadow: 0 1px 0 #e6dccd;
+  color: var(--choco);
+  font-weight: 600;
+}
+
+.etiquetaGrupo {
+  margin-top: 10px;
+  padding-top: 11px;
+  border-top: 1px solid #e6dccd;
+  color: var(--oliva-t);
+  font-size: 12px;
+}
+
+.inferior {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .lateral {
+    display: none;
+  }
+
+  .inferior {
+    position: fixed;
+    z-index: 10;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    min-height: 64px;
+    padding: 8px 6px max(8px, env(safe-area-inset-bottom));
+    background: var(--crema);
+    border-top: 1px solid #e6dccd;
+  }
+
+  .enlaceInferior,
+  .mas > summary {
+    display: grid;
+    min-height: 42px;
+    place-items: center;
+    color: var(--suave);
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .enlaceInferior[aria-current="page"] {
+    color: var(--choco);
+    font-weight: 700;
+  }
+
+  .mas > summary {
+    height: 42px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .mas > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menuMas {
+    position: absolute;
+    right: 8px;
+    bottom: calc(100% + 8px);
+    min-width: 180px;
+    padding: 8px;
+    background: var(--blanco);
+    border: 1px solid #e6dccd;
+    border-radius: 12px;
+    box-shadow: 0 14px 32px #4a352926;
+  }
+}

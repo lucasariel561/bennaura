@@ -28,3 +28,18 @@ export function formatoPesos(valor: number): string {
 export function hoyMendoza(ahora: Date = new Date()): string {
   return formatoFechaMendoza.format(ahora);
 }
+
+export function nombreMes(mes: string): string {
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(mes)) {
+    throw new Error("El mes debe tener formato AAAA-MM.");
+  }
+
+  const [anio, numeroMes] = mes.split("-").map(Number);
+  const nombre = new Intl.DateTimeFormat("es-AR", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(anio, numeroMes - 1, 1)));
+
+  return nombre.charAt(0).toUpperCase() + nombre.slice(1);
+}

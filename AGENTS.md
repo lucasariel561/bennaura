@@ -46,21 +46,7 @@ El stack es Next.js 16 (App Router) + TypeScript + Drizzle + TiDB (`@tidbcloud/s
 - No hagas `git push` ni cambies la configuración de git.
 
 ## Estado actual (actualizar al terminar cada tarea)
-- Hechas y revisadas: **Tareas 1 a 6.** Ya existe la base `benn_aura` con sus 20 tablas y la carga inicial.
-- **En curso: Tarea 7** (login, sesión y bloqueo). La empezó otro agente y se cortó a mitad de camino, así que **todo está sin commitear**:
-  - `lib/auth/` (bloqueo, sesión, index), `proxy.ts` y `tests/bloqueo.test.ts`.
-  - `app/panel/login/*`, `app/panel/(privado)/cuenta/*` y `app/panel/(privado)/page.tsx`.
-  - `jose` en `package.json`. `SESSION_SECRET` ya está en `.env.local`.
-  - **Claude revisó el código y los Pasos 1 a 8 están completos y bien hechos.** `npm test` (15 pruebas), `tsc`, `npm run lint` y `npm run build` pasan. No reescribas lo que hay.
-  - **Lo que falta de la Tarea 7:**
-    1. Marcar `[x]` en los Pasos 1 a 8 de la Tarea 7 en el plan.
-    2. **Paso 9 (verificación manual):** explicale a Lucas que cree un usuario de prueba con `npm run usuario:crear -- prueba@bennaura.test Prueba` (la contraseña la escribe él, mínimo 10 caracteres) y que levante `npm run dev`. Después guialo para comprobar, en `http://localhost:3000`:
-       - `/panel` sin sesión redirige a `/panel/login`.
-       - Una contraseña mal muestra "Email o contraseña incorrectos".
-       - Al 5.º error seguido aparece "Demasiados intentos. Probá de nuevo en unos minutos.". Para desbloquear sin esperar 15 minutos, no toques la base: esperá o usá otro usuario de prueba.
-       - Con la contraseña correcta entra a `/panel`. "Cerrar sesión" vuelve al login.
-       - En `/panel/cuenta`, cambiar la contraseña hace que la vieja deje de andar y la nueva sí.
-    3. Si todo da bien, marcá los Pasos 9 y 10 y hacé el commit `feat(auth): login con bloqueo, sesión y cambio de contraseña`. Incluí también `AGENTS.md` y `docs/pendientes-lucas.md`. Después pará.
-  - `app/panel/(privado)/page.tsx` es una página provisoria; la reemplaza el Resumen en la Tarea 8.
-  - Una limitación conocida, que se acepta por ahora: cambiar la contraseña no cierra las sesiones abiertas en otros dispositivos (la cookie es un JWT que dura 30 días).
-  - Antes del Paso 9 (verificación manual), pará y explicale a Lucas cómo crear un usuario de prueba con `npm run usuario:crear -- <email> <nombre>`. Lo corre él.
+- Hechas y revisadas: **Tareas 1 a 8** (proyecto base, base de datos, carga inicial, reglas de negocio, login y estructura del panel).
+- Existe un usuario de prueba `prueba@bennaura.test`, solo para probar el login. Las cuentas reales de las dueñas se crean al publicar (Tarea 22).
+- **Siguiente: Tarea 9** (insumos y compras). Seguí `docs/bocetos/panel-v1.html`.
+- Limitación conocida que se acepta: cambiar la contraseña no cierra las sesiones abiertas en otros dispositivos.
