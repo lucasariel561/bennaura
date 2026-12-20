@@ -46,7 +46,7 @@ El stack es Next.js 16 (App Router) + TypeScript + Drizzle + TiDB (`@tidbcloud/s
 - No hagas `git push` ni cambies la configuración de git.
 
 ## Estado actual (actualizar al terminar cada tarea)
-- Hechas y revisadas: **Tareas 1 a 8** (proyecto base, base de datos, carga inicial, reglas de negocio, login y estructura del panel).
-- Existe un usuario de prueba `prueba@bennaura.test`, solo para probar el login. Las cuentas reales de las dueñas se crean al publicar (Tarea 22).
-- **Siguiente: Tarea 9** (insumos y compras). Seguí `docs/bocetos/panel-v1.html`.
+- Hechas y revisadas: **Tareas 1 a 9** (base, base de datos, carga inicial, reglas de negocio, login, Resumen e insumos y compras).
+- **Siguiente: Tarea 10** (productos, receta, fotos y producción). Seguí el plan y el boceto `docs/bocetos/panel-v1.html`. Escribí el código formateado (una instrucción por línea, JSX indentado) y pará antes de la verificación manual.
+- Los campos numéricos usan `step="any"` (cantidades) o `step="1"` (precios en pesos), nunca `step="0.01"`. Las fechas se muestran como DD/MM/AAAA.
 - Limitación conocida que se acepta: cambiar la contraseña no cierra las sesiones abiertas en otros dispositivos.

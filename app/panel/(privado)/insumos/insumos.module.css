@@ -1,0 +1,135 @@
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px;
+}
+.contenedor header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.contenedor h1 {
+  font-size: 32px;
+}
+.contenedor p {
+  margin: 5px 0;
+  color: var(--suave);
+}
+.boton {
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--choco);
+  color: var(--blanco);
+  font-weight: 500;
+}
+.acciones {
+  margin: 12px 0;
+}
+.acciones a,
+.tabla td a {
+  color: var(--choco);
+  text-decoration: underline;
+}
+.tabla {
+  overflow: auto;
+  border: 1px solid #e6dccd;
+  border-radius: 10px;
+  background: #fff;
+}
+.tabla table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+.tabla th,
+.tabla td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #f1eadf;
+}
+.tabla th {
+  background: var(--blanco);
+  color: var(--suave);
+  font-size: 13px;
+  font-weight: 500;
+}
+.tabla small {
+  display: block;
+  color: var(--suave);
+}
+.bajo {
+  color: #8b3324;
+  font-weight: 700;
+}
+.aviso {
+  padding: 10px 14px !important;
+  background: #e3e5d6;
+  border-radius: 8px;
+  color: #3f422b !important;
+}
+@media (max-width: 700px) {
+  .contenedor {
+    padding: 20px 16px;
+  }
+  .contenedor header {
+    align-items: flex-start;
+  }
+  .boton {
+    white-space: nowrap;
+  }
+}
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 680px;
+  margin: 18px 0;
+}
+.form label {
+  display: grid;
+  gap: 5px;
+  color: var(--suave);
+  font-size: 13px;
+}
+.form input,
+.form select {
+  padding: 9px;
+  border: 1px solid #e6dccd;
+  border-radius: 8px;
+  background: var(--blanco);
+  font: inherit;
+  color: var(--tinta);
+}
+.form button {
+  width: max-content;
+}
+@media (max-width: 700px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+}
+.guardarCompra {
+  align-self: end;
+}
+.vacio {
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #e6dccd;
+  border-radius: 8px;
+}
+
+.botonSecundario {
+  padding: 6px 14px;
+  border: 1px solid #d8cbb8;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--choco);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.botonSecundario:hover {
+  background: var(--crema);
+}
