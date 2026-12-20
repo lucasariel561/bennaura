@@ -84,6 +84,36 @@ describe("promociones: vigencia y aplicación", () => {
     ]);
   });
 
+  it("aplica el combo a un solo juego y divide en dos líneas cuando cantidad > 1", () => {
+    const lista = new Map([
+      [1, 15000],
+      [2, 5000],
+    ]);
+    expect(
+      aplicarPromo(
+        [
+          { productoId: 1, cantidad: 2, precioUnitario: 15000 },
+          { productoId: 2, cantidad: 1, precioUnitario: 5000 },
+        ],
+        {
+          id: 1,
+          activa: true,
+          desde: "2026-12-01",
+          hasta: "2026-12-24",
+          productoIds: [1, 2],
+          tipo: "combo",
+          precio: 18000,
+          porcentaje: null,
+        },
+        lista
+      )
+    ).toEqual([
+      { productoId: 1, cantidad: 1, precioUnitario: 13500 },
+      { productoId: 1, cantidad: 1, precioUnitario: 15000 },
+      { productoId: 2, cantidad: 1, precioUnitario: 4500 },
+    ]);
+  });
+
   it("aplica descuento porcentual solo a productos incluidos redondeando a $10", () => {
     const lista = new Map([
       [1, 15000],

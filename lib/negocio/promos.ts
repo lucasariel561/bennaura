@@ -79,28 +79,64 @@ export function aplicarPromo<T extends LineaVenta>(
     return resultado;
   }
 
-  const preciosBase = indicesCombo.map((idx) => {
+  const precioListaPorIndice = new Map<number, number>();
+  let sumaLista = 0;
+  for (const idx of indicesCombo) {
     const linea = resultado[idx];
-    return precioDeLista.get(linea.productoId!) ?? linea.precioUnitario;
-  });
+    const base = precioDeLista.get(linea.productoId!) ?? linea.precioUnitario;
+    precioListaPorIndice.set(idx, base);
+    sumaLista += base;
+  }
 
-  const sumaLista = preciosBase.reduce((acc, val) => acc + val, 0);
   if (sumaLista <= 0) {
     return resultado;
   }
 
+  const precioComboPorIndice = new Map<number, number>();
   let acumulado = 0;
   for (let k = 0; k < indicesCombo.length; k++) {
     const idx = indicesCombo[k];
     if (k < indicesCombo.length - 1) {
-      const proporcional = Math.round((p.precio * preciosBase[k]) / sumaLista);
-      resultado[idx].precioUnitario = proporcional;
+      const base = precioListaPorIndice.get(idx)!;
+      const proporcional = Math.round((p.precio * base) / sumaLista);
+      precioComboPorIndice.set(idx, proporcional);
       acumulado += proporcional;
     } else {
-      resultado[idx].precioUnitario =
-        Math.round((p.precio - acumulado) * 100) / 100;
+      precioComboPorIndice.set(
+        idx,
+        Math.round((p.precio - acumulado) * 100) / 100
+      );
     }
   }
 
-  return resultado;
+  const salida: T[] = [];
+  for (let i = 0; i < resultado.length; i++) {
+    const linea = resultado[i];
+    const precioCombo = precioComboPorIndice.get(i);
+    if (precioCombo === undefined) {
+      salida.push(linea);
+      continue;
+    }
+
+    if (linea.cantidad > 1) {
+      const precioLista = precioListaPorIndice.get(i)!;
+      salida.push({
+        ...linea,
+        cantidad: 1,
+        precioUnitario: precioCombo,
+      });
+      salida.push({
+        ...linea,
+        cantidad: linea.cantidad - 1,
+        precioUnitario: precioLista,
+      });
+    } else {
+      salida.push({
+        ...linea,
+        precioUnitario: precioCombo,
+      });
+    }
+  }
+
+  return salida;
 }
