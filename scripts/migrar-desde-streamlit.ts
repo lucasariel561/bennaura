@@ -347,6 +347,13 @@ async function main() {
   for (const prod of productosViejos) {
     const nombreLimpio = (prod.nombre ?? "").trim().replace(/\s+/g, " ");
     if (!nombreLimpio) {
+      // Ficha vacía: sin nombre, precio ni receta no hay nada que copiar.
+      if (!prod.precio_unitario && recetaDesdeColumnas(prod).length === 0) {
+        advertencias.push(
+          `Fila productos id=${prod.id ?? "?"}: ficha vacía (sin nombre, precio ni receta, stock ${prod.stock ?? 0}); no se copia.`,
+        );
+        continue;
+      }
       erroresBloqueantes.push(
         `Fila productos id=${prod.id ?? "?"}: nombre vacío.`,
       );
@@ -482,7 +489,7 @@ async function main() {
 
   if (advertencias.length > 0) {
     console.log("");
-    console.log(`Advertencias de agrupación/estado (${advertencias.length}):`);
+    console.log(`Advertencias (${advertencias.length}):`);
     for (const linea of advertencias) {
       console.log(`- ${linea}`);
     }
