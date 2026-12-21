@@ -7,9 +7,8 @@ import { costosPorUnidad } from "@/lib/negocio/costos";
 export async function cargarOpciones() {
   const [listaTipos, listaColecciones, listaInsumos, compras] = await Promise.all([
     db
-      .select({ id: tipos.id, nombre: tipos.nombre })
+      .select({ id: tipos.id, nombre: tipos.nombre, activo: tipos.activo })
       .from(tipos)
-      .where(eq(tipos.activo, true))
       .orderBy(asc(tipos.orden), asc(tipos.nombre)),
     db
       .select({ id: colecciones.id, nombre: colecciones.nombre })
@@ -26,7 +25,11 @@ export async function cargarOpciones() {
   const costos = costosPorUnidad(compras);
 
   return {
-    tipos: listaTipos,
+    // Van también los desactivados: si faltara el tipo del producto, el selector mostraría otro y al guardar se lo cambiaría.
+    tipos: listaTipos.map(({ id, nombre, activo }) => ({
+      id,
+      nombre: activo ? nombre : `${nombre} (desactivado)`,
+    })),
     colecciones: listaColecciones,
     insumos: listaInsumos.map((insumo) => ({
       ...insumo,

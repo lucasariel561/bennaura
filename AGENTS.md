@@ -46,10 +46,11 @@ El stack es Next.js 16 (App Router) + TypeScript + Drizzle + TiDB (`@tidbcloud/s
 - No hagas `git push` ni cambies la configuración de git.
 
 ## Estado actual (actualizar al terminar cada tarea)
-- Hechas y revisadas: **Tareas 1 a 10** (con fotos en Vercel Blob: `lib/fotos.ts` + `lib/fotos-reglas.ts`, sección Fotos en editar producto).
+- Hechas y revisadas: **Tareas 1 a 11** (con fotos en Vercel Blob: `lib/fotos.ts` + `lib/fotos-reglas.ts`, sección Fotos en editar producto).
 - **Sitio público hecho** (sin login): Inicio, Catálogo, detalle, Aromas (tiras), Colecciones, Promociones (etiqueta colgante), Contacto, Nuestra esencia y Medios de pago. Menú pedido por Sabrina: Inicio, Catálogo, Aromas, Colecciones, Promociones, Contacto (sin Personalizados). Pie: Nuestra esencia, Medios de pago, Instagram.
 - **Panel hecho además:** Ajustes (WhatsApp, Instagram, textos del pie) y Promociones (crear, editar, desactivar).
-- **Siguiente: Tarea 11** (listas: tipos, aromas, colecciones con sus fotos, medios de pago, zonas). Después 12–15 (clientes, ventas, gastos/Excel, opiniones).
+- **Listas del panel** en `/panel/ajustes/{tipos,aromas,colecciones,medios-de-pago,zonas}`: reglas en `lib/negocio/listas.ts`; componentes compartidos en `components/panel/` (`ControlesFilaLista`, `GestorFotosPanel`). El slug de tipos y colecciones no cambia al editar.
+- **Siguiente: Tarea 12** (clientes). Después 13 (ventas), 14 (gastos y Excel) y lo que falta de la 15 (opiniones y aumento de precios).
 - El depósito de Blob tiene que ser **público**: uno privado rechaza las subidas.
 - Los estilos compartidos del panel están en `app/panel/(privado)/comun.module.css`. El slug se arma con `slugificar` de `lib/negocio/texto.ts`.
 - Escribí el código formateado (una instrucción por línea, JSX indentado) y pará antes de cada verificación manual.

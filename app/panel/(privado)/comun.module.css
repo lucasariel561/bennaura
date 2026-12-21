@@ -134,6 +134,330 @@
   font-size: 13px;
   cursor: pointer;
 }
-.botonSecundario:hover {
+.botonSecundario:hover:not(:disabled) {
   background: var(--crema);
+}
+.botonSecundario:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--choco);
+  font-size: 13.5px;
+  text-decoration: none;
+}
+.volver:hover {
+  text-decoration: underline;
+}
+
+.subtituloSeccion {
+  margin: 24px 0 8px;
+  font-size: 22px;
+}
+
+.tarjetasAjustes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  margin: 12px 0 28px;
+}
+.tarjetaAjuste {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid #e6dccd;
+  border-radius: 10px;
+  color: var(--tinta);
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+.tarjetaAjuste:hover {
+  background: var(--crema);
+  border-color: #d8cbb8;
+}
+.tarjetaAjuste b {
+  font-family: var(--fuente-titulo), serif;
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--choco);
+}
+.tarjetaAjuste span {
+  font-size: 13px;
+  color: var(--suave);
+}
+
+.caja {
+  display: grid;
+  gap: 14px;
+  max-width: 680px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #e6dccd;
+  border-radius: 10px;
+}
+.caja h2 {
+  font-size: 20px;
+}
+.campo {
+  display: grid;
+  gap: 5px;
+  color: var(--suave);
+  font-size: 13px;
+}
+.campo input,
+.campo select,
+.campo textarea {
+  padding: 9px;
+  border: 1px solid #e6dccd;
+  border-radius: 8px;
+  background: var(--blanco);
+  font: inherit;
+  color: var(--tinta);
+}
+.campo textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tinta);
+  font-size: 14px;
+}
+.ayuda {
+  color: var(--suave);
+  font-size: 12.5px;
+}
+.errorAlerta {
+  margin: 0;
+  padding: 10px 14px !important;
+  background: #f9e6e2;
+  border: 1px solid #e5bfb7;
+  border-radius: 8px;
+  color: #8b3324 !important;
+  font-size: 13.5px;
+}
+.accionesForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.campoColor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.campoColor input[type="color"] {
+  width: 54px;
+  height: 38px;
+  padding: 3px;
+  border: 1px solid #e6dccd;
+  border-radius: 8px;
+  background: var(--blanco);
+  cursor: pointer;
+}
+
+.listaFilas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #e6dccd;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.filaItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f1eadf;
+}
+.filaItem:last-child {
+  border-bottom: 0;
+}
+.filaItemInactiva {
+  background: #faf7f2;
+}
+.filaPrincipal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+.filaTexto {
+  min-width: 0;
+}
+.filaTitulo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--tinta);
+}
+.filaDetalle {
+  display: block;
+  margin-top: 2px;
+  color: var(--suave);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+.estadoActivo,
+.estadoInactivo {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.estadoActivo {
+  background: #e3e5d6;
+  color: #3f422b;
+}
+.estadoInactivo {
+  background: #efe8dc;
+  color: #6a5444;
+}
+.muestraColor {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid #d8cbb8;
+  flex: none;
+}
+.miniaturaLista,
+.sinFotoLista {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: none;
+}
+.sinFotoLista {
+  background: var(--arena);
+}
+.filaControles {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: none;
+}
+.botonOrden {
+  min-width: 34px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid #d8cbb8;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--choco);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.botonOrden:hover:not(:disabled) {
+  background: var(--crema);
+}
+.botonOrden:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.enlaceAccion {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border: 1px solid #d8cbb8;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--choco);
+  font-size: 13px;
+  text-decoration: none;
+}
+.enlaceAccion:hover {
+  background: var(--crema);
+}
+
+@media (max-width: 640px) {
+  .filaItem {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .filaControles {
+    justify-content: flex-start;
+  }
+}
+
+.fotosCompartidas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.fotoMarco {
+  position: relative;
+  overflow: hidden;
+  width: 140px;
+  height: 140px;
+  border: 1px solid var(--arena);
+  border-radius: 8px;
+  background: var(--crema);
+}
+.fotoMarco img {
+  object-fit: cover;
+}
+.portada {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--blanco);
+  color: var(--choco);
+  font-size: 12px;
+}
+.fotoAcciones {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.fotoAcciones button {
+  min-width: 36px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--arena);
+  border-radius: 6px;
+  background: var(--blanco);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.fotoAcciones button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.botonSubirOcupado {
+  cursor: progress;
+  opacity: 0.7;
+}
+.erroresFotos {
+  margin: 0;
+  padding-left: 18px;
+  color: #8b3324;
+  font-size: 13px;
 }
