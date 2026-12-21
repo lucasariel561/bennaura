@@ -45,3 +45,6 @@ respaldo_completo.sql
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Netlify (carpeta local del CLI)
+.netlify
