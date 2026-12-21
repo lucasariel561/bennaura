@@ -53,6 +53,7 @@ El stack es Next.js 16 (App Router) + TypeScript + Drizzle + TiDB (`@tidbcloud/s
 - **Portada por temporada:** la foto grande del inicio es la primera foto de la colección elegida en Ajustes (`portada_coleccion`). Si no hay ninguna, se usa la del primer producto con foto.
 - **Colecciones = destacadas de Instagram:** en el formulario de la colección se tocan las velas que van; en el inicio y el catálogo salen como círculos (`components/sitio/Destacadas.tsx`) si tienen al menos una vela visible.
 - **Orden del catálogo:** `productos.orden`, con flechas en la lista de productos del panel (solo sin filtros). El sitio y las colecciones muestran ese orden; los productos nuevos van al final.
+- **Panel escondido:** sin la cookie `puerta`, todo `/panel` responde "no encontrada". La cookie se obtiene abriendo `/llave/<PANEL_SECRETO>` (variable de entorno, nunca en el código). Sin `PANEL_SECRETO`, el panel solo abre en desarrollo.
 - **Hosting decidido: Netlify** (plan gratis). Vercel gratis no permite uso comercial, así que las fotos salen de Vercel Blob en la Tarea 22.
 - **Tarea 21:** el script `npm run migrar` está escrito y probado con bases falsas. Falta correrlo con las bases reales, y eso solo lo decide Lucas. Los agentes no lo corren.
 - **Siguiente: Tarea 22** (publicar). Opiniones no se hace: las dueñas sacaron esa página.
