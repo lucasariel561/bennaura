@@ -8,6 +8,7 @@ import { db } from "@/lib/db";
 import { ajustes } from "@/lib/db/schema";
 
 const esquemaContacto = z.object({
+  portada_coleccion: z.string().regex(/^\d{0,10}$/),
   whatsapp_numero: z.string().trim().max(40),
   instagram: z
     .string()
@@ -21,6 +22,7 @@ const esquemaContacto = z.object({
 export async function guardarContacto(formData: FormData) {
   await exigirSesion();
   const validado = esquemaContacto.safeParse({
+    portada_coleccion: formData.get("portada_coleccion") ?? "",
     whatsapp_numero: formData.get("whatsapp_numero") ?? "",
     instagram: formData.get("instagram") ?? "",
     pie_esencia: formData.get("pie_esencia") ?? "",

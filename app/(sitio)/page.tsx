@@ -5,16 +5,24 @@ import { FotoProducto } from "@/components/sitio/FotoProducto";
 import styles from "@/components/sitio/inicio.module.css";
 import sitio from "@/components/sitio/sitio.module.css";
 import { formatoPesos } from "@/lib/negocio/dinero";
-import { getAromas, getProductos, getTipos } from "@/lib/sitio/datos";
+import {
+  getAjustes,
+  getAromas,
+  getColeccionesConFotos,
+  getProductos,
+  getTipos,
+} from "@/lib/sitio/datos";
 
 // Red de seguridad: además, el panel regenera el sitio cada vez que guardan algo.
 export const revalidate = 3600;
 
 export default async function InicioPage() {
-  const [tipos, aromas, productos] = await Promise.all([
+  const [tipos, aromas, productos, ajustes, colecciones] = await Promise.all([
     getTipos(),
     getAromas(),
     getProductos(),
+    getAjustes(),
+    getColeccionesConFotos(),
   ]);
 
   const tipoIntencion = tipos.find((t) => t.slug === "velas-con-intencion");
@@ -23,7 +31,12 @@ export default async function InicioPage() {
     .filter((p) => p.tipoId === tipoIntencion?.id)
     .slice(0, 4);
   const boxes = productos.filter((p) => p.tipoId === tipoBoxes?.id).slice(0, 3);
-  const conFoto = productos.find((p) => p.fotos.length > 0);
+
+  // La foto grande sale de la colección de la temporada, elegida en Ajustes.
+  const temporada = colecciones.find(
+    (c) => String(c.id) === ajustes.portada_coleccion && c.fotos.length > 0,
+  );
+  const principal = temporada ?? productos.find((p) => p.fotos.length > 0);
 
   return (
     <>
@@ -43,8 +56,8 @@ export default async function InicioPage() {
           </div>
         </div>
         <FotoProducto
-          foto={conFoto?.fotos[0]}
-          nombre={conFoto?.nombre ?? ""}
+          foto={principal?.fotos[0]}
+          nombre={principal?.nombre ?? ""}
           className={`${styles.foto} ${styles.heroFoto}`}
           sizes="(max-width: 860px) 100vw, 55vw"
           prioridad

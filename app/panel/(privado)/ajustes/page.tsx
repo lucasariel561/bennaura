@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import comun from "@/app/panel/(privado)/comun.module.css";
-import { getAjustes } from "@/lib/sitio/datos";
+import { getAjustes, getColeccionesVisibles } from "@/lib/sitio/datos";
 import { guardarContacto } from "./actions";
 import { CampoWhatsApp } from "./CampoWhatsApp";
 
@@ -40,9 +40,10 @@ export default async function AjustesPage({
 }: {
   searchParams: Promise<{ aviso?: string; error?: string }>;
 }) {
-  const [{ aviso, error }, ajustes] = await Promise.all([
+  const [{ aviso, error }, ajustes, colecciones] = await Promise.all([
     searchParams,
     getAjustes(),
+    getColeccionesVisibles(),
   ]);
 
   return (
@@ -80,9 +81,27 @@ export default async function AjustesPage({
 
       <section aria-labelledby="titulo-contacto">
         <h2 id="titulo-contacto" className={comun.subtituloSeccion}>
-          Contacto y textos
+          Portada, contacto y textos
         </h2>
         <form action={guardarContacto} className={comun.form}>
+          <label style={{ gridColumn: "1 / -1" }}>
+            Colección de la temporada
+            <select
+              name="portada_coleccion"
+              defaultValue={ajustes.portada_coleccion ?? ""}
+            >
+              <option value="">Ninguna (foto del primer producto)</option>
+              {colecciones.map((coleccion) => (
+                <option key={coleccion.id} value={coleccion.id}>
+                  {coleccion.nombre}
+                </option>
+              ))}
+            </select>
+            <span>
+              La portada del sitio muestra la primera foto de esta colección. La
+              foto se cambia en Colecciones.
+            </span>
+          </label>
           <CampoWhatsApp inicial={ajustes.whatsapp_numero ?? ""} />
           <label>
             Instagram

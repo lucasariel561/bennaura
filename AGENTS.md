@@ -50,6 +50,8 @@ El stack es Next.js 16 (App Router) + TypeScript + Drizzle + TiDB (`@tidbcloud/s
 - **Sitio público hecho** (sin login): Inicio, Catálogo, detalle, Aromas (tiras), Colecciones, Promociones (etiqueta colgante), Contacto, Nuestra esencia y Medios de pago. Menú pedido por Sabrina: Inicio, Catálogo, Aromas, Colecciones, Promociones, Contacto (sin Personalizados). Pie: Nuestra esencia, Medios de pago, Instagram.
 - **Panel hecho además:** Ajustes (WhatsApp, Instagram, textos del pie) y Promociones (crear, editar, desactivar).
 - **Listas del panel** en `/panel/ajustes/{tipos,aromas,colecciones,medios-de-pago,zonas}`: reglas en `lib/negocio/listas.ts`; componentes compartidos en `components/panel/` (`ControlesFilaLista`, `GestorFotosPanel`). El slug de tipos y colecciones no cambia al editar.
+- **Portada por temporada:** la foto grande del inicio es la primera foto de la colección elegida en Ajustes (`portada_coleccion`). Si no hay ninguna, se usa la del primer producto con foto.
+- **Hosting decidido: Netlify** (plan gratis). Vercel gratis no permite uso comercial, así que las fotos salen de Vercel Blob en la Tarea 22.
 - **Tarea 21:** el script `npm run migrar` está escrito y probado con bases falsas. Falta correrlo con las bases reales, y eso solo lo decide Lucas. Los agentes no lo corren.
 - **Siguiente: Tarea 22** (publicar). Opiniones no se hace: las dueñas sacaron esa página.
 - `lib/db/index.ts` usa a propósito el `fetch` original de Next. No lo cambies: sin eso, el build falla según el orden de carga.
