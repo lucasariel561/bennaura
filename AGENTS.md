@@ -50,7 +50,8 @@ El stack es Next.js 16 (App Router) + TypeScript + Drizzle + TiDB (`@tidbcloud/s
 - **Sitio público hecho** (sin login): Inicio, Catálogo, detalle, Aromas (tiras), Colecciones, Promociones (etiqueta colgante), Contacto, Nuestra esencia y Medios de pago. Menú pedido por Sabrina: Inicio, Catálogo, Aromas, Colecciones, Promociones, Contacto (sin Personalizados). Pie: Nuestra esencia, Medios de pago, Instagram.
 - **Panel hecho además:** Ajustes (WhatsApp, Instagram, textos del pie) y Promociones (crear, editar, desactivar).
 - **Listas del panel** en `/panel/ajustes/{tipos,aromas,colecciones,medios-de-pago,zonas}`: reglas en `lib/negocio/listas.ts`; componentes compartidos en `components/panel/` (`ControlesFilaLista`, `GestorFotosPanel`). El slug de tipos y colecciones no cambia al editar.
-- **Siguiente: Tarea 21** (migración desde Streamlit). Opiniones no se hace: las dueñas sacaron esa página.
+- **Tarea 21:** el script `npm run migrar` está escrito y probado con bases falsas. Falta correrlo con las bases reales, y eso solo lo decide Lucas. Los agentes no lo corren.
+- **Siguiente: Tarea 22** (publicar). Opiniones no se hace: las dueñas sacaron esa página.
 - `lib/db/index.ts` usa a propósito el `fetch` original de Next. No lo cambies: sin eso, el build falla según el orden de carga.
 - El depósito de Blob tiene que ser **público**: uno privado rechaza las subidas.
 - Los estilos compartidos del panel están en `app/panel/(privado)/comun.module.css`. El slug se arma con `slugificar` de `lib/negocio/texto.ts`.
