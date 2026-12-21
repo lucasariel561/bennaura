@@ -1,0 +1,197 @@
+.formularioVenta {
+  display: grid;
+  gap: 18px;
+  max-width: 860px;
+}
+
+.dosColumnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bloqueCliente {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  background: var(--blanco);
+  border: 1px solid #e6dccd;
+  border-radius: 10px;
+}
+
+.cabeceraBloque {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.cabeceraBloque strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.pillsEstados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pillOpcion {
+  padding: 6px 13px;
+  border: 1px solid #e6dccd;
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--suave);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pillOpcion:hover:not(:disabled) {
+  background: var(--crema);
+}
+
+.pillOpcionActiva {
+  border-color: var(--choco);
+  background: #fff;
+  color: var(--choco);
+  font-weight: 600;
+}
+
+.pillOpcion:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.listaLineas {
+  display: grid;
+  gap: 12px;
+}
+
+.filaLinea {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.2fr) 92px 130px auto;
+  gap: 10px;
+  align-items: end;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1eadf;
+}
+
+.filaLinea:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.subtotalLinea {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-height: 38px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.avisoCombo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--crema);
+  border: 1px solid #e6dccd;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--tinta);
+}
+
+.resumenTotal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--crema);
+  border: 1px solid #e6dccd;
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.resumenTotal strong {
+  font-size: 24px;
+  color: var(--tinta);
+}
+
+.resumenGanancia {
+  display: block;
+  margin-top: 2px;
+  color: var(--suave);
+  font-size: 13px;
+}
+
+.botonPillAvanzar {
+  border: 1px solid #d8cbb8;
+  cursor: pointer;
+  font: inherit;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.botonPillAvanzar:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.botonPillAvanzar:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.fichaDatos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px 18px;
+  margin: 0;
+}
+
+.fichaDatos div {
+  min-width: 0;
+}
+
+.fichaDatos dt {
+  color: var(--suave);
+  font-size: 12.5px;
+}
+
+.fichaDatos dd {
+  margin: 3px 0 0;
+  color: var(--tinta);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.fichaDatos dd a {
+  color: var(--choco);
+  text-decoration: underline;
+}
+
+@media (max-width: 780px) {
+  .filaLinea {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .subtotalLinea {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 560px) {
+  .dosColumnas,
+  .filaLinea {
+    grid-template-columns: 1fr;
+  }
+}
