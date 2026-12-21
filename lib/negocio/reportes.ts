@@ -79,3 +79,47 @@ export function masVendidos(
     .sort((a, b) => b.unidades - a.unidades || a.nombre.localeCompare(b.nombre, "es"))
     .slice(0, Math.max(0, n));
 }
+
+export function siguienteMes(mes: string): string {
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(mes)) {
+    throw new Error("El mes debe tener formato AAAA-MM.");
+  }
+  const [anio, numeroMes] = mes.split("-").map(Number);
+  const fecha = new Date(Date.UTC(anio, numeroMes, 1));
+  return `${fecha.getUTCFullYear()}-${String(fecha.getUTCMonth() + 1).padStart(2, "0")}`;
+}
+
+export function ultimosMeses(mesActual: string, cantidad = 12): string[] {
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(mesActual)) {
+    throw new Error("El mes debe tener formato AAAA-MM.");
+  }
+  if (!Number.isInteger(cantidad) || cantidad < 1) {
+    return [];
+  }
+
+  const [anio, numeroMes] = mesActual.split("-").map(Number);
+  const meses: string[] = [];
+  for (let i = cantidad - 1; i >= 0; i--) {
+    const fecha = new Date(Date.UTC(anio, numeroMes - 1 - i, 1));
+    meses.push(
+      `${fecha.getUTCFullYear()}-${String(fecha.getUTCMonth() + 1).padStart(2, "0")}`,
+    );
+  }
+  return meses;
+}
+
+export function porcentajeBarra(
+  valor: number,
+  maximoAbsoluto: number,
+): number {
+  if (!Number.isFinite(valor) || !Number.isFinite(maximoAbsoluto)) {
+    return 0;
+  }
+  if (maximoAbsoluto <= 0 || valor === 0) {
+    return 0;
+  }
+  return Math.min(
+    100,
+    Math.round((Math.abs(valor) / maximoAbsoluto) * 1000) / 10,
+  );
+}

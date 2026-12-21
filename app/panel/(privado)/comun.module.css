@@ -584,6 +584,25 @@
   background: #faf7f2;
 }
 
+.resumenFiltro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  background: var(--crema);
+  border: 1px solid #e6dccd;
+  border-radius: 10px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.resumenFiltro strong {
+  color: var(--tinta);
+  font-size: 16px;
+}
+
 @media (max-width: 640px) {
   .tablaAdaptable thead {
     position: absolute;

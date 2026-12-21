@@ -1,0 +1,199 @@
+.exportar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding: 16px 18px;
+  background: var(--crema);
+  border: 1px solid #e6dccd;
+  border-radius: 10px;
+}
+
+.exportar h2 {
+  font-size: 20px;
+}
+
+.exportar p {
+  margin: 4px 0 0;
+  color: var(--suave);
+  font-size: 13.5px;
+}
+
+.botonesExportar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 8px 0 14px;
+  font-size: 13px;
+  color: var(--suave);
+}
+
+.itemLeyenda {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.muestraBarra {
+  display: inline-block;
+  width: 16px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+.celdaMes {
+  min-width: 150px;
+}
+
+.celdaMes strong {
+  display: block;
+  font-weight: 500;
+  color: var(--tinta);
+}
+
+.celdaMetrica {
+  min-width: 160px;
+}
+
+.valorConMarca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  font-size: 13.5px;
+}
+
+.pistaBarra {
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: #f1eadf;
+  overflow: hidden;
+}
+
+.barraVentas {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--choco);
+}
+
+.barraGastos {
+  height: 100%;
+  border-radius: 999px;
+  background: #b99f86;
+}
+
+.barraGanancia {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--oliva);
+}
+
+.barraPerdida {
+  height: 100%;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #8b3324,
+    #8b3324 5px,
+    #d48c7c 5px,
+    #d48c7c 9px
+  );
+}
+
+.marcaPerdida {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid #d48c7c;
+  border-radius: 999px;
+  background: #f9e6e2;
+  color: #8b3324;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.marcaIncompleto {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f3e3c7;
+  color: #6e4e1e;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.grillaInferior {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.tarjetaLista {
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #e6dccd;
+  border-radius: 10px;
+}
+
+.tarjetaLista h2 {
+  font-size: 20px;
+}
+
+.listaRanking {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listaRanking li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid #f1eadf;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.listaRanking li:first-child {
+  border-top: 0;
+}
+
+.stockBajo {
+  color: #8b3324;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .grillaInferior {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .celdaMetrica {
+    width: 100%;
+    min-width: 0;
+  }
+  /* Mismo ancho de etiqueta para que las barras arranquen alineadas. */
+  td.celdaMetrica::before {
+    flex: 0 0 64px;
+  }
+  .valorConMarca {
+    justify-content: flex-end;
+  }
+}

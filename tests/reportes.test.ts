@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { masVendidos, resumenMes, type VentaConItems } from "@/lib/negocio/reportes";
+import {
+  masVendidos,
+  porcentajeBarra,
+  resumenMes,
+  siguienteMes,
+  ultimosMeses,
+  type VentaConItems,
+} from "@/lib/negocio/reportes";
 
 const ventas: VentaConItems[] = [
   {
@@ -52,5 +59,26 @@ describe("reportes del resumen", () => {
       { nombre: "Vela Bruma", unidades: 3 },
       { nombre: "Box Calma", unidades: 1 },
     ]);
+  });
+
+  it("arma los últimos 12 meses cruzando el cambio de año sin perder ni repetir meses", () => {
+    const meses = ultimosMeses("2026-03", 12);
+    expect(meses).toHaveLength(12);
+    expect(meses[0]).toBe("2025-04");
+    expect(meses[8]).toBe("2025-12");
+    expect(meses[9]).toBe("2026-01");
+    expect(meses[11]).toBe("2026-03");
+
+    expect(ultimosMeses("2026-12", 12)[0]).toBe("2026-01");
+    expect(siguienteMes("2026-12")).toBe("2027-01");
+    expect(siguienteMes("2026-03")).toBe("2026-04");
+  });
+
+  it("calcula el porcentaje de barra usando valor absoluto para no romper con ganancias negativas", () => {
+    expect(porcentajeBarra(0, 10000)).toBe(0);
+    expect(porcentajeBarra(5000, 10000)).toBe(50);
+    expect(porcentajeBarra(-5000, 10000)).toBe(50);
+    expect(porcentajeBarra(15000, 10000)).toBe(100);
+    expect(porcentajeBarra(1000, 0)).toBe(0);
   });
 });
