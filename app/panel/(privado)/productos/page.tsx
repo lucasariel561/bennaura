@@ -1,9 +1,10 @@
-import { and, asc, eq, like } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { z } from "zod";
 import comun from "@/app/panel/(privado)/comun.module.css";
 import { db } from "@/lib/db";
+import { contiene } from "@/lib/db/buscar";
 import { fotos, productos, tipos } from "@/lib/db/schema";
 import { formatoPesos } from "@/lib/negocio/dinero";
 import { BotonesOrden } from "./BotonesOrden";
@@ -31,7 +32,7 @@ export default async function ProductosPage({
   const tipoId = Number(tipo);
 
   const condiciones = [eq(productos.activo, true)];
-  if (q) condiciones.push(like(productos.nombre, `%${q}%`));
+  if (q) condiciones.push(contiene(productos.nombre, q));
   if (Number.isInteger(tipoId) && tipoId > 0) {
     condiciones.push(eq(productos.tipoId, tipoId));
   }

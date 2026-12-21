@@ -1,9 +1,10 @@
-import { and, asc, eq, inArray, like, max, ne, or, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, max, ne, or, sql } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { z } from "zod";
 import comun from "@/app/panel/(privado)/comun.module.css";
 import { db } from "@/lib/db";
+import { contiene } from "@/lib/db/buscar";
 import { clientes, ventas } from "@/lib/db/schema";
 import { fechaCorta } from "@/lib/negocio/dinero";
 
@@ -17,10 +18,6 @@ const esquemaFiltros = z.object({
     .default("activos"),
   aviso: z.string().optional().catch(undefined),
 });
-
-function escaparLike(texto: string): string {
-  return texto.replace(/[\\%_]/g, "\\$&");
-}
 
 export default async function ClientesPage({
   searchParams,
@@ -42,11 +39,10 @@ export default async function ClientesPage({
   }
 
   if (q) {
-    const patron = `%${escaparLike(q)}%`;
     const soloDigitos = q.replace(/\D/g, "");
     const coincidencias = [
-      like(clientes.nombre, patron),
-      like(clientes.telefono, patron),
+      contiene(clientes.nombre, q),
+      contiene(clientes.telefono, q),
     ];
     if (soloDigitos.length >= 3) {
       coincidencias.push(
