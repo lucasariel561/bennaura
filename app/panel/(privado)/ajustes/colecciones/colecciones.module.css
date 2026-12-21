@@ -1,0 +1,55 @@
+.selector {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.selector legend {
+  margin-bottom: 4px;
+  padding: 0;
+  font-weight: 600;
+}
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 14px 12px;
+  margin-top: 12px;
+}
+.producto {
+  position: relative;
+  display: block;
+  font-size: 13px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.producto input {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--choco);
+  cursor: pointer;
+}
+.foto {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #efe4d4, #e2d2bd);
+}
+.producto input:checked + .foto {
+  outline: 3px solid var(--choco);
+  outline-offset: 2px;
+}
+.producto input:focus-visible + .foto {
+  outline: 3px dashed var(--choco);
+  outline-offset: 2px;
+}
+.producto small {
+  display: block;
+  opacity: 0.75;
+}

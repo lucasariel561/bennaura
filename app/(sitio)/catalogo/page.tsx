@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "@/components/sitio/catalogo.module.css";
+import { Destacadas } from "@/components/sitio/Destacadas";
 import { TarjetaProducto } from "@/components/sitio/TarjetaProducto";
 import {
   getAromas,
-  getColeccionesVisibles,
+  getColeccionesConFotos,
   getProductos,
   getTipos,
 } from "@/lib/sitio/datos";
@@ -35,7 +36,7 @@ export default async function CatalogoPage({
   const [tipos, aromas, colecciones, productos] = await Promise.all([
     getTipos(),
     getAromas(),
-    getColeccionesVisibles(),
+    getColeccionesConFotos(),
     getProductos({ tipoId, coleccionId }),
   ]);
   const aroma = aromas.find((a) => a.id === aromaId);
@@ -59,6 +60,8 @@ export default async function CatalogoPage({
           trae y pedirla por WhatsApp.
         </p>
       </div>
+
+      <Destacadas colecciones={colecciones} />
 
       <div className={styles.cuerpo}>
         <div className={styles.filtros}>

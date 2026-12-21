@@ -51,6 +51,7 @@ El stack es Next.js 16 (App Router) + TypeScript + Drizzle + TiDB (`@tidbcloud/s
 - **Panel hecho además:** Ajustes (WhatsApp, Instagram, textos del pie) y Promociones (crear, editar, desactivar).
 - **Listas del panel** en `/panel/ajustes/{tipos,aromas,colecciones,medios-de-pago,zonas}`: reglas en `lib/negocio/listas.ts`; componentes compartidos en `components/panel/` (`ControlesFilaLista`, `GestorFotosPanel`). El slug de tipos y colecciones no cambia al editar.
 - **Portada por temporada:** la foto grande del inicio es la primera foto de la colección elegida en Ajustes (`portada_coleccion`). Si no hay ninguna, se usa la del primer producto con foto.
+- **Colecciones = destacadas de Instagram:** en el formulario de la colección se tocan las velas que van; en el inicio y el catálogo salen como círculos (`components/sitio/Destacadas.tsx`) si tienen al menos una vela visible.
 - **Hosting decidido: Netlify** (plan gratis). Vercel gratis no permite uso comercial, así que las fotos salen de Vercel Blob en la Tarea 22.
 - **Tarea 21:** el script `npm run migrar` está escrito y probado con bases falsas. Falta correrlo con las bases reales, y eso solo lo decide Lucas. Los agentes no lo corren.
 - **Siguiente: Tarea 22** (publicar). Opiniones no se hace: las dueñas sacaron esa página.

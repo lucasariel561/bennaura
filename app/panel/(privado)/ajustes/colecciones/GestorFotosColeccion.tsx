@@ -20,7 +20,7 @@ export function GestorFotosColeccion({
   return (
     <GestorFotosPanel
       fotos={fotos}
-      ayuda="Se muestran hasta 3 fotos en la página de Colecciones; si faltan, se completan con fotos de sus productos."
+      ayuda="La primera es la portada de la colección (el círculo del inicio). Se muestran hasta 3 fotos en la página de Colecciones; si faltan, se completan con fotos de sus productos."
       subirAccion={(datos) => subirFotoColeccion(coleccionId, datos)}
       moverAccion={(fotoId, hacia) =>
         moverFotoColeccion(coleccionId, fotoId, hacia)

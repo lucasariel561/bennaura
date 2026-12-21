@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CajaRegalo } from "@/components/sitio/CajaRegalo";
 import { Candelario } from "@/components/sitio/Candelario";
+import { Destacadas } from "@/components/sitio/Destacadas";
 import { FotoProducto } from "@/components/sitio/FotoProducto";
 import styles from "@/components/sitio/inicio.module.css";
 import sitio from "@/components/sitio/sitio.module.css";
@@ -63,6 +64,8 @@ export default async function InicioPage() {
           prioridad
         />
       </section>
+
+      <Destacadas colecciones={colecciones} />
 
       <section className={styles.seccion}>
         <div className={styles.titulo}>

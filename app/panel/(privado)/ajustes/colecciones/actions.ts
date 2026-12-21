@@ -1,12 +1,12 @@
 "use server";
 
-import { asc, eq, max } from "drizzle-orm";
+import { and, asc, eq, inArray, max } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { exigirSesion } from "@/lib/auth/sesion";
 import { db } from "@/lib/db";
-import { colecciones } from "@/lib/db/schema";
+import { colecciones, productoColecciones, productos } from "@/lib/db/schema";
 import {
   buscarDuplicado,
   esErrorDuplicado,
@@ -18,6 +18,7 @@ export type ValoresColeccion = {
   nombre: string;
   descripcion: string;
   visible: boolean;
+  productos: number[];
 };
 
 export type EstadoColeccion = {
@@ -28,6 +29,7 @@ export type EstadoColeccion = {
 
 const esquemaId = z.number().int().positive();
 const esquemaIdOpcional = esquemaId.nullable();
+const esquemaProductos = z.array(z.coerce.number().int().positive()).max(500);
 const esquemaVisibilidad = z.object({
   id: esquemaId,
   visible: z.boolean(),
@@ -36,6 +38,39 @@ const esquemaMover = z.object({
   id: esquemaId,
   hacia: z.union([z.literal(-1), z.literal(1)]),
 });
+
+type Transaccion = Parameters<Parameters<typeof db.transaction>[0]>[0];
+
+// Solo toca los productos activos, que son los que se ven en el formulario.
+async function guardarProductos(
+  tx: Transaccion,
+  coleccionId: number,
+  elegidos: number[],
+) {
+  const activos = (
+    await tx
+      .select({ id: productos.id })
+      .from(productos)
+      .where(eq(productos.activo, true))
+  ).map((p) => p.id);
+  if (activos.length === 0) {
+    return;
+  }
+  await tx
+    .delete(productoColecciones)
+    .where(
+      and(
+        eq(productoColecciones.coleccionId, coleccionId),
+        inArray(productoColecciones.productoId, activos),
+      ),
+    );
+  const filas = activos
+    .filter((id) => elegidos.includes(id))
+    .map((productoId) => ({ productoId, coleccionId }));
+  if (filas.length > 0) {
+    await tx.insert(productoColecciones).values(filas);
+  }
+}
 
 export async function guardarColeccion(
   id: number | null,
@@ -50,10 +85,15 @@ export async function guardarColeccion(
     return { error: "La colección no es válida.", intento };
   }
 
+  const elegidos = esquemaProductos.safeParse(formData.getAll("productos"));
+  if (!elegidos.success) {
+    return { error: "Hay un producto que no es válido.", intento };
+  }
   const valores: ValoresColeccion = {
     nombre: String(formData.get("nombre") ?? ""),
     descripcion: String(formData.get("descripcion") ?? ""),
     visible: formData.get("visible") === "on",
+    productos: elegidos.data,
   };
 
   const existentes = await db
@@ -95,17 +135,20 @@ export async function guardarColeccion(
       const [{ ultimo }] = await db
         .select({ ultimo: max(colecciones.orden) })
         .from(colecciones);
-      const [creada] = await db
-        .insert(colecciones)
-        .values({
-          nombre: validado.datos.nombre,
-          slug: validado.datos.slug,
-          descripcion: validado.datos.descripcion,
-          visible: validado.datos.visible,
-          orden: (ultimo ?? -1) + 1,
-        })
-        .$returningId();
-      nuevaId = creada.id;
+      nuevaId = await db.transaction(async (tx) => {
+        const [creada] = await tx
+          .insert(colecciones)
+          .values({
+            nombre: validado.datos.nombre,
+            slug: validado.datos.slug,
+            descripcion: validado.datos.descripcion,
+            visible: validado.datos.visible,
+            orden: (ultimo ?? -1) + 1,
+          })
+          .$returningId();
+        await guardarProductos(tx, creada.id, valores.productos);
+        return creada.id;
+      });
     } catch (error) {
       if (esErrorDuplicado(error)) {
         return {
@@ -135,14 +178,18 @@ export async function guardarColeccion(
 
     try {
       // El slug no cambia al editar para mantener funcionando los links ya compartidos.
-      await db
-        .update(colecciones)
-        .set({
-          nombre: validado.datos.nombre,
-          descripcion: validado.datos.descripcion,
-          visible: validado.datos.visible,
-        })
-        .where(eq(colecciones.id, idValidado.data));
+      const coleccionId = idValidado.data;
+      await db.transaction(async (tx) => {
+        await tx
+          .update(colecciones)
+          .set({
+            nombre: validado.datos.nombre,
+            descripcion: validado.datos.descripcion,
+            visible: validado.datos.visible,
+          })
+          .where(eq(colecciones.id, coleccionId));
+        await guardarProductos(tx, coleccionId, valores.productos);
+      });
     } catch (error) {
       if (esErrorDuplicado(error)) {
         return {
@@ -158,7 +205,7 @@ export async function guardarColeccion(
   revalidatePath("/", "layout");
   if (nuevaId !== null) {
     redirect(
-      `/panel/ajustes/colecciones/${nuevaId}?aviso=${encodeURIComponent("Colección creada. Ya podés agregarle fotos.")}`,
+      `/panel/ajustes/colecciones/${nuevaId}?aviso=${encodeURIComponent("Colección creada. Si querés, elegile una portada.")}`,
     );
   }
   redirect("/panel/ajustes/colecciones?aviso=Colecci%C3%B3n%20guardada");

@@ -1,12 +1,16 @@
 "use client";
 
+import Image from "next/image";
 import { useActionState } from "react";
 import comun from "@/app/panel/(privado)/comun.module.css";
 import type { EstadoColeccion, ValoresColeccion } from "./actions";
+import styles from "./colecciones.module.css";
+import type { ProductoElegible } from "./datos";
 
 export function FormularioColeccion({
   accion,
   inicial,
+  productos,
   slugActual,
 }: {
   accion: (
@@ -14,6 +18,7 @@ export function FormularioColeccion({
     formData: FormData,
   ) => Promise<EstadoColeccion>;
   inicial: ValoresColeccion;
+  productos: ProductoElegible[];
   slugActual?: string;
 }) {
   const [estado, enviar, pendiente] = useActionState(accion, {});
@@ -53,6 +58,41 @@ export function FormularioColeccion({
           />
         </label>
 
+        <fieldset className={styles.selector}>
+          <legend>Velas de esta colección</legend>
+          <span className={comun.ayuda}>
+            Tocá las que van. Son las que se ven al entrar a la colección.
+          </span>
+          {productos.length === 0 ? (
+            <p className={comun.vacio}>Todavía no hay productos cargados.</p>
+          ) : null}
+          <div className={styles.grilla}>
+            {productos.map((producto) => (
+              <label className={styles.producto} key={producto.id}>
+                <input
+                  type="checkbox"
+                  name="productos"
+                  value={producto.id}
+                  defaultChecked={valores.productos.includes(producto.id)}
+                />
+                <span className={styles.foto}>
+                  {producto.foto ? (
+                    <Image
+                      src={producto.foto}
+                      alt=""
+                      fill
+                      sizes="160px"
+                      style={{ objectFit: "cover" }}
+                    />
+                  ) : null}
+                </span>
+                {producto.nombre}
+                {!producto.visible ? <small>Oculto en el sitio</small> : null}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
         <label className={comun.casilla}>
           <input
             type="checkbox"
@@ -65,7 +105,8 @@ export function FormularioColeccion({
 
       {!slugActual ? (
         <span className={comun.ayuda}>
-          Al guardar la colección vas a poder subir y ordenar sus fotos.
+          Al guardar la colección vas a poder elegirle una portada. Si no,
+          se usa la foto de una de sus velas.
         </span>
       ) : null}
 
