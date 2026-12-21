@@ -1,0 +1,216 @@
+/* Piezas compartidas del sitio público: cabecera, pie y botones. Medidas del boceto home-v1. */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border: 1px solid var(--choco);
+  border-radius: 999px;
+  background: none;
+  color: var(--choco);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.5s,
+    color 0.5s;
+}
+.boton:hover {
+  background: var(--choco);
+  color: var(--blanco);
+}
+.botonLleno {
+  background: var(--choco);
+  color: var(--blanco);
+}
+.botonLleno:hover {
+  background: var(--tinta);
+}
+.boton:focus-visible,
+.cabecera a:focus-visible,
+.hamburguesa:focus-visible,
+.pie a:focus-visible {
+  outline: 2px solid var(--oliva);
+  outline-offset: 3px;
+}
+
+/* cabecera */
+.cabecera {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 28px;
+  border-bottom: 1px solid var(--arena);
+  background: var(--blanco);
+}
+.marca {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.logo {
+  width: 46px;
+  height: 46px;
+}
+.marca b,
+.pieMarca b {
+  color: var(--choco);
+  font-family: var(--fuente-titulo), serif;
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+.menu {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 18px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.menu a {
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.4s;
+}
+.menu a:hover {
+  border-color: var(--rosa);
+}
+.menu a[aria-current="page"] {
+  border-color: var(--oliva);
+}
+.botonWa {
+  flex: none;
+  padding: 8px 16px;
+}
+.hamburguesa {
+  display: none;
+  padding: 6px;
+  border: 0;
+  background: none;
+  color: var(--choco);
+  cursor: pointer;
+}
+
+/* pie */
+.pie {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr;
+  gap: 30px;
+  padding: 40px 28px 28px;
+  background: var(--arena);
+  font-size: 14px;
+}
+.pieMarca {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pieMarca span {
+  color: var(--suave);
+  font-size: 13.5px;
+}
+.logoPie {
+  width: 52px;
+  height: 52px;
+}
+.pieLinks {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  align-content: start;
+  gap: 10px 28px;
+}
+.pieLinks a {
+  color: inherit;
+  text-decoration: none;
+}
+.pieLinks a:hover {
+  color: var(--choco);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    gap: 10px;
+    padding: 10px 16px;
+  }
+  .logo {
+    width: 38px;
+    height: 38px;
+  }
+  .marca b {
+    font-size: 16px;
+  }
+  .botonWa {
+    margin-left: auto;
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+  .largo {
+    display: none;
+  }
+  .hamburguesa {
+    display: block;
+  }
+  .menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 4px 20px 20px;
+    border-bottom: 1px solid var(--arena);
+    background: var(--blanco);
+    box-shadow: 0 18px 30px -20px #72513f55;
+    white-space: normal;
+  }
+  .menuAbierto {
+    display: flex;
+  }
+  .menu a {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--arena);
+    color: var(--choco);
+    font-family: var(--fuente-titulo), serif;
+    font-size: 17px;
+  }
+  .menu a[aria-current="page"] {
+    border-color: var(--arena);
+    color: var(--oliva-t);
+  }
+  .pie {
+    grid-template-columns: 1fr;
+    padding: 32px 20px;
+  }
+  .pieLinks {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .marca + .menu + .hamburguesa {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton,
+  .menu a {
+    transition: none;
+  }
+}

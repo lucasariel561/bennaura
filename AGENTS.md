@@ -46,9 +46,11 @@ El stack es Next.js 16 (App Router) + TypeScript + Drizzle + TiDB (`@tidbcloud/s
 - No hagas `git push` ni cambies la configuración de git.
 
 ## Estado actual (actualizar al terminar cada tarea)
-- Hechas y revisadas: **Tareas 1 a 9**, y la **Tarea 10 salvo las fotos** (lista, formulario, receta con costo en vivo, producción y desactivar; verificada a mano por Lucas).
-- **Pendiente de la Tarea 10: Paso 4 (fotos)** con Vercel Blob (`lib/fotos.ts`: `subirFoto`, `borrarFoto`), en el formulario de producto. Necesita que Lucas cargue `BLOB_READ_WRITE_TOKEN` en `.env.local`; si no está, pará y pedíselo.
-- **Siguiente: Tarea 11** (listas y ajustes). Sus fotos de colecciones también dependen del Paso 4.
+- Hechas y revisadas: **Tareas 1 a 10** (con fotos en Vercel Blob: `lib/fotos.ts` + `lib/fotos-reglas.ts`, sección Fotos en editar producto).
+- **Sitio público hecho** (sin login): Inicio, Catálogo, detalle, Aromas (tiras), Colecciones, Promociones (etiqueta colgante), Contacto, Nuestra esencia y Medios de pago. Menú pedido por Sabrina: Inicio, Catálogo, Aromas, Colecciones, Promociones, Contacto (sin Personalizados). Pie: Nuestra esencia, Medios de pago, Instagram.
+- **Panel hecho además:** Ajustes (WhatsApp, Instagram, textos del pie) y Promociones (crear, editar, desactivar).
+- **Siguiente: Tarea 11** (listas: tipos, aromas, colecciones con sus fotos, medios de pago, zonas). Después 12–15 (clientes, ventas, gastos/Excel, opiniones).
+- El depósito de Blob tiene que ser **público**: uno privado rechaza las subidas.
 - Los estilos compartidos del panel están en `app/panel/(privado)/comun.module.css`. El slug se arma con `slugificar` de `lib/negocio/texto.ts`.
 - Escribí el código formateado (una instrucción por línea, JSX indentado) y pará antes de cada verificación manual.
 - Los campos numéricos usan `step="any"` (cantidades) o `step="1"` (precios en pesos), nunca `step="0.01"`. Las fechas se muestran como DD/MM/AAAA.

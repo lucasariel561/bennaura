@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@tidbcloud/serverless": "^0.3.0",
+    "@vercel/blob": "^3.0.0",
     "bcryptjs": "^3.0.3",
     "drizzle-orm": "^0.45.4",
     "jose": "^6.3.1",

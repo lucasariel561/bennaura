@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { formatoPesos, hoyMendoza, nombreMes } from "@/lib/negocio/dinero";
+import {
+  fechaLarga,
+  formatoPesos,
+  hoyMendoza,
+  nombreMes,
+} from "@/lib/negocio/dinero";
 
 describe("formatoPesos", () => {
   it("formatea montos enteros y con decimales en pesos argentinos", () => {
@@ -23,5 +28,12 @@ describe("nombreMes", () => {
   it("nombra el mes sin desplazarlo por la zona horaria", () => {
     expect(nombreMes("2026-12")).toBe("Diciembre de 2026");
     expect(nombreMes("2027-01")).toBe("Enero de 2027");
+  });
+});
+
+describe("fechaLarga", () => {
+  it("muestra día y mes sin correrse de día", () => {
+    expect(fechaLarga("2026-12-24")).toBe("24 de diciembre");
+    expect(fechaLarga("2027-01-01")).toBe("1 de enero");
   });
 });

@@ -1,0 +1,452 @@
+/* Aromas, Colecciones, Promociones, Contacto y páginas de texto. Copiado del boceto paginas-v1. */
+
+.cabeza {
+  max-width: 62ch;
+  padding: 56px 28px 8px;
+}
+.cabeza h1 {
+  font-size: 46px;
+  line-height: 1.05;
+}
+.cabeza p {
+  margin: 14px 0 0;
+  color: #5c4636;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.cuerpo {
+  padding: 32px 28px 80px;
+}
+
+/* aromas: tiras de papel secante */
+.tiras {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  padding: 130px 0 10px;
+}
+.tira {
+  position: relative;
+  flex: none;
+  width: 62px;
+  height: 330px;
+  border: 1px solid var(--arena);
+  border-radius: 3px 3px 30px 30px;
+  background: var(--blanco);
+  box-shadow: 0 10px 24px -16px #72513f66;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.9s;
+}
+.tira::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  height: 30%;
+  border-radius: 0 0 30px 30px;
+  background: var(--c);
+  opacity: 0.55;
+  transition:
+    height 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 1s;
+}
+.tira b {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  color: var(--choco);
+  font-family: var(--fuente-titulo), serif;
+  font-size: 19px;
+  font-weight: 400;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(180deg);
+}
+.tira span {
+  position: absolute;
+  bottom: calc(100% + 46px);
+  left: 50%;
+  width: 190px;
+  color: #5c4636;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity 0.6s,
+    transform 0.6s;
+}
+.tira span i {
+  font-style: italic;
+}
+.tira:global(.on),
+.tira:focus-visible {
+  box-shadow: 0 26px 34px -20px #72513f77;
+  transform: translateY(-34px) rotate(-3deg);
+}
+.tira:nth-child(even):global(.on),
+.tira:nth-child(even):focus-visible {
+  transform: translateY(-34px) rotate(3deg);
+}
+.tira:global(.on)::after,
+.tira:focus-visible::after {
+  height: 46%;
+  opacity: 0.8;
+}
+.tira:global(.on) span,
+.tira:focus-visible span {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.tira:focus-visible {
+  outline: 2px solid var(--oliva);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .tira:hover {
+    box-shadow: 0 26px 34px -20px #72513f77;
+    transform: translateY(-34px) rotate(-3deg);
+  }
+  .tira:nth-child(even):hover {
+    transform: translateY(-34px) rotate(3deg);
+  }
+  .tira:hover::after {
+    height: 46%;
+    opacity: 0.8;
+  }
+  .tira:hover span {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+.nota {
+  margin-top: 26px;
+  color: var(--oliva-t);
+  font-size: 13.5px;
+  text-align: center;
+}
+
+/* colecciones */
+.colecciones {
+  padding: 8px 0 56px;
+}
+.cole {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: 56px;
+  padding: 40px 28px;
+}
+.cole:nth-child(even) {
+  grid-template-columns: 1fr 1.35fr;
+}
+.cole:nth-child(even) .fotos {
+  order: 2;
+}
+.fotos {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+  height: 400px;
+}
+.fotos > div {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #efe4d4, #e2d2bd);
+}
+.fotos > div:first-child {
+  grid-row: span 2;
+}
+.cole small {
+  color: var(--oliva-t);
+  font-size: 13px;
+}
+.cole h2 {
+  margin: 8px 0 14px;
+  font-size: 40px;
+  line-height: 1.08;
+}
+.cole p {
+  max-width: 38ch;
+  margin: 0 0 24px;
+  color: #5c4636;
+  line-height: 1.7;
+}
+
+/* promociones: etiqueta colgante */
+.promos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 28px;
+}
+.etiqueta {
+  position: relative;
+  padding: 44px 36px 36px 76px;
+  border: 1px solid var(--arena);
+  border-radius: 14px;
+  background: var(--crema);
+  transform: rotate(-1.2deg);
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.etiqueta:nth-child(even) {
+  transform: rotate(1deg);
+}
+@media (hover: hover) {
+  .etiqueta:hover,
+  .etiqueta:nth-child(even):hover {
+    transform: rotate(0);
+  }
+}
+.etiqueta::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 30px;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border: 1px solid var(--arena);
+  border-radius: 50%;
+  background: var(--blanco);
+}
+.etiqueta::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -40px;
+  width: 76px;
+  height: 1px;
+  background: var(--oliva);
+  transform: rotate(-14deg);
+  transform-origin: right;
+}
+.etiqueta h2 {
+  font-size: 32px;
+  line-height: 1.1;
+}
+.etiqueta p {
+  margin: 10px 0 18px;
+  color: #5c4636;
+  line-height: 1.6;
+}
+.minis {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.minis a {
+  position: relative;
+  overflow: hidden;
+  width: 72px;
+  height: 72px;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #efe4d4, #e2d2bd);
+}
+.incluye {
+  margin: -8px 0 18px;
+  color: var(--oliva-t);
+  font-size: 13.5px;
+}
+.incluye a {
+  color: inherit;
+}
+.px {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.px b {
+  color: var(--choco);
+  font-family: var(--fuente-titulo), serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+.px s {
+  color: #7d6a5b;
+}
+.vigencia {
+  margin-bottom: 22px;
+  color: var(--oliva-t);
+  font-size: 13px;
+}
+.vacio {
+  max-width: 520px;
+  padding: 40px 32px;
+  border: 1px dashed var(--arena);
+  border-radius: 14px;
+  text-align: center;
+}
+.vacio h2 {
+  font-size: 24px;
+}
+.vacio p {
+  max-width: 34ch;
+  margin: 10px auto 20px;
+  color: #5c4636;
+  line-height: 1.6;
+}
+
+/* contacto */
+.contacto {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 56px;
+  padding: 72px 28px 96px;
+}
+.contacto h1 {
+  font-size: 64px;
+  line-height: 1;
+}
+.contacto p {
+  max-width: 40ch;
+  margin: 18px 0 30px;
+  color: #5c4636;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.datos {
+  display: grid;
+  margin: 0;
+}
+.datos div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--arena);
+  font-size: 15px;
+}
+.datos div:first-child {
+  border-top: 1px solid var(--arena);
+}
+.datos dt {
+  color: var(--oliva-t);
+  font-size: 13.5px;
+}
+.datos dd {
+  margin: 0;
+}
+.datos a {
+  color: inherit;
+}
+
+/* páginas de texto (Nuestra esencia, Medios de pago) */
+.texto {
+  max-width: 62ch;
+  color: #5c4636;
+  font-size: 16px;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+.lista {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+.lista li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 16px;
+}
+.lista li::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rosa);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1060px) {
+  .tiras {
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-top: 130px;
+    scrollbar-width: none;
+  }
+}
+@media (max-width: 860px) {
+  .cabeza {
+    padding: 36px 18px 4px;
+  }
+  .cabeza h1 {
+    font-size: 36px;
+  }
+  .cuerpo {
+    padding: 20px 18px 56px;
+  }
+  .tiras {
+    min-height: 0;
+    margin: 0 -18px;
+    padding: 120px 18px 10px;
+    scroll-snap-type: x mandatory;
+  }
+  .tira {
+    height: 280px;
+    scroll-snap-align: center;
+  }
+  .tira span {
+    width: 150px;
+  }
+  .cole,
+  .cole:nth-child(even) {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 18px;
+  }
+  .cole:nth-child(even) .fotos {
+    order: 0;
+  }
+  .fotos {
+    height: 260px;
+  }
+  .cole h2 {
+    font-size: 32px;
+  }
+  .promos,
+  .contacto {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .etiqueta {
+    padding: 36px 22px 28px 56px;
+  }
+  .etiqueta::before {
+    left: 20px;
+  }
+  .contacto {
+    padding: 44px 18px 64px;
+  }
+  .contacto h1 {
+    font-size: 48px;
+  }
+  .datos div {
+    grid-template-columns: 100px 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tira,
+  .tira::after,
+  .tira span,
+  .etiqueta {
+    transition: none;
+  }
+}

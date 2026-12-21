@@ -43,3 +43,13 @@ export function nombreMes(mes: string): string {
 
   return nombre.charAt(0).toUpperCase() + nombre.slice(1);
 }
+
+// "2026-12-24" → "24 de diciembre". Se formatea en UTC para que no se corra de día.
+export function fechaLarga(fecha: string): string {
+  const [anio, mes, dia] = fecha.split("-").map(Number);
+  return new Intl.DateTimeFormat("es-AR", {
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(anio, mes - 1, dia)));
+}

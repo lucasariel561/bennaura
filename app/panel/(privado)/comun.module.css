@@ -97,7 +97,8 @@
   font-size: 13px;
 }
 .form input,
-.form select {
+.form select,
+.form textarea {
   padding: 9px;
   border: 1px solid #e6dccd;
   border-radius: 8px;

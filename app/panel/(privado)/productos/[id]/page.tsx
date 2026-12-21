@@ -4,13 +4,25 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import comun from "@/app/panel/(privado)/comun.module.css";
 import { db } from "@/lib/db";
-import { productoColecciones, productos, recetaItems } from "@/lib/db/schema";
-import { desactivarProducto, guardarProducto, registrarProduccion } from "../actions";
+import {
+  fotos,
+  productoColecciones,
+  productos,
+  recetaItems,
+} from "@/lib/db/schema";
+import {
+  desactivarProducto,
+  guardarProducto,
+  registrarProduccion,
+} from "../actions";
 import { FormularioProducto } from "../FormularioProducto";
+import { GestorFotos } from "../GestorFotos";
 import { cargarOpciones } from "../opciones";
 import styles from "../productos.module.css";
 
-export const metadata: Metadata = { title: "Editar producto — Panel Benn Aura" };
+export const metadata: Metadata = {
+  title: "Editar producto — Panel Benn Aura",
+};
 
 export default async function EditarProductoPage({
   params,
@@ -23,10 +35,13 @@ export default async function EditarProductoPage({
   const numero = Number(id);
   if (!Number.isInteger(numero) || numero <= 0) notFound();
 
-  const [filas, receta, enColecciones, opciones] = await Promise.all([
+  const [filas, receta, enColecciones, opciones, susFotos] = await Promise.all([
     db.select().from(productos).where(eq(productos.id, numero)).limit(1),
     db
-      .select({ insumoId: recetaItems.insumoId, cantidad: recetaItems.cantidad })
+      .select({
+        insumoId: recetaItems.insumoId,
+        cantidad: recetaItems.cantidad,
+      })
       .from(recetaItems)
       .where(eq(recetaItems.productoId, numero))
       .orderBy(asc(recetaItems.id)),
@@ -35,6 +50,11 @@ export default async function EditarProductoPage({
       .from(productoColecciones)
       .where(eq(productoColecciones.productoId, numero)),
     cargarOpciones(),
+    db
+      .select({ id: fotos.id, url: fotos.url, alt: fotos.alt })
+      .from(fotos)
+      .where(eq(fotos.productoId, numero))
+      .orderBy(asc(fotos.orden), asc(fotos.id)),
   ]);
 
   const producto = filas[0];
@@ -78,11 +98,13 @@ export default async function EditarProductoPage({
         {...opciones}
       />
 
+      <GestorFotos productoId={producto.id} fotos={susFotos} />
+
       <section className={styles.caja} style={{ marginTop: 20 }}>
         <h2>Registrar producción</h2>
         <p className={styles.ayuda}>
-          Suma las unidades al stock del producto y descuenta de los insumos lo que
-          lleva la receta.
+          Suma las unidades al stock del producto y descuenta de los insumos lo
+          que lleva la receta.
         </p>
         <form action={producir} className={styles.produccion}>
           <label className={styles.campo}>
@@ -96,8 +118,8 @@ export default async function EditarProductoPage({
       <section className={styles.caja} style={{ marginTop: 20 }}>
         <h2>Desactivar</h2>
         <p className={styles.ayuda}>
-          Lo saca del sitio y de las listas. Sus ventas viejas siguen mostrando el
-          nombre.
+          Lo saca del sitio y de las listas. Sus ventas viejas siguen mostrando
+          el nombre.
         </p>
         <form action={desactivar}>
           <button className={comun.botonSecundario}>Desactivar producto</button>
