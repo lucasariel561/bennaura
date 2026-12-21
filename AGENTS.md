@@ -46,11 +46,11 @@ El stack es Next.js 16 (App Router) + TypeScript + Drizzle + TiDB (`@tidbcloud/s
 - No hagas `git push` ni cambies la configuración de git.
 
 ## Estado actual (actualizar al terminar cada tarea)
-- Hechas y revisadas: **Tareas 1 a 14** (con fotos en Vercel Blob: `lib/fotos.ts` + `lib/fotos-reglas.ts`, sección Fotos en editar producto).
+- Hechas y revisadas: **Tareas 1 a 15** (con fotos en Vercel Blob: `lib/fotos.ts` + `lib/fotos-reglas.ts`, sección Fotos en editar producto).
 - **Sitio público hecho** (sin login): Inicio, Catálogo, detalle, Aromas (tiras), Colecciones, Promociones (etiqueta colgante), Contacto, Nuestra esencia y Medios de pago. Menú pedido por Sabrina: Inicio, Catálogo, Aromas, Colecciones, Promociones, Contacto (sin Personalizados). Pie: Nuestra esencia, Medios de pago, Instagram.
 - **Panel hecho además:** Ajustes (WhatsApp, Instagram, textos del pie) y Promociones (crear, editar, desactivar).
 - **Listas del panel** en `/panel/ajustes/{tipos,aromas,colecciones,medios-de-pago,zonas}`: reglas en `lib/negocio/listas.ts`; componentes compartidos en `components/panel/` (`ControlesFilaLista`, `GestorFotosPanel`). El slug de tipos y colecciones no cambia al editar.
-- **Siguiente: lo que falta de la 15** (aumento de precios). Opiniones no se hace: las dueñas sacaron esa página.
+- **Siguiente: Tarea 21** (migración desde Streamlit). Opiniones no se hace: las dueñas sacaron esa página.
 - `lib/db/index.ts` usa a propósito el `fetch` original de Next. No lo cambies: sin eso, el build falla según el orden de carga.
 - El depósito de Blob tiene que ser **público**: uno privado rechaza las subidas.
 - Los estilos compartidos del panel están en `app/panel/(privado)/comun.module.css`. El slug se arma con `slugificar` de `lib/negocio/texto.ts`.

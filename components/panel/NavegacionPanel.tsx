@@ -16,7 +16,6 @@ const seccionesPrincipales = [
 
 const seccionesSitio = [
   { href: "/panel/promociones", etiqueta: "Promociones" },
-  { href: "/panel/opiniones", etiqueta: "Opiniones" },
   { href: "/panel/ajustes", etiqueta: "Ajustes" },
   { href: "/panel/cuenta", etiqueta: "Cuenta" },
 ];

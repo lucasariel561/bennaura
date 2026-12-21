@@ -1,6 +1,7 @@
 import { and, asc, eq, like } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { z } from "zod";
 import comun from "@/app/panel/(privado)/comun.module.css";
 import { db } from "@/lib/db";
 import { fotos, productos, tipos } from "@/lib/db/schema";
@@ -9,17 +10,30 @@ import styles from "./productos.module.css";
 
 export const metadata: Metadata = { title: "Productos — Panel Benn Aura" };
 
+const esquemaFiltros = z.object({
+  q: z.string().trim().max(120).catch("").default(""),
+  tipo: z.string().trim().catch("").default(""),
+  aviso: z.string().optional().catch(undefined),
+});
+
 export default async function ProductosPage({
   searchParams,
 }: {
   searchParams: Promise<{ q?: string; tipo?: string; aviso?: string }>;
 }) {
-  const { q = "", tipo = "", aviso } = await searchParams;
+  const crudos = await searchParams;
+  const { q, tipo, aviso } = esquemaFiltros.parse({
+    q: crudos.q ?? "",
+    tipo: crudos.tipo ?? "",
+    aviso: crudos.aviso,
+  });
   const tipoId = Number(tipo);
 
   const condiciones = [eq(productos.activo, true)];
-  if (q.trim()) condiciones.push(like(productos.nombre, `%${q.trim()}%`));
-  if (Number.isInteger(tipoId) && tipoId > 0) condiciones.push(eq(productos.tipoId, tipoId));
+  if (q) condiciones.push(like(productos.nombre, `%${q}%`));
+  if (Number.isInteger(tipoId) && tipoId > 0) {
+    condiciones.push(eq(productos.tipoId, tipoId));
+  }
 
   const [lista, listaTipos, listaFotos] = await Promise.all([
     db
@@ -57,9 +71,14 @@ export default async function ProductosPage({
           <h1>Productos</h1>
           <p>Lo que se ve en el catálogo, con su receta y su costo.</p>
         </div>
-        <Link className={comun.boton} href="/panel/productos/nuevo">
-          Nuevo producto
-        </Link>
+        <div className={comun.accionesForm}>
+          <Link className={comun.enlaceAccion} href="/panel/productos/aumento">
+            Aumentar precios
+          </Link>
+          <Link className={comun.boton} href="/panel/productos/nuevo">
+            Nuevo producto
+          </Link>
+        </div>
       </header>
 
       {aviso ? <p className={comun.aviso}>{aviso}</p> : null}
