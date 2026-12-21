@@ -73,6 +73,8 @@ export const productos = mysqlTable("productos", {
     .notNull()
     .default(0.5),
   stock: int("stock").notNull().default(0),
+  // Lugar en el catálogo: se cambia con las flechas de la lista de productos.
+  orden: int("orden").notNull().default(0),
   visible: boolean("visible").notNull().default(true),
   sinStock: mysqlEnum("sin_stock", ["agotado", "por_encargo"])
     .notNull()

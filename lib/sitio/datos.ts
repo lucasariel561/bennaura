@@ -112,7 +112,7 @@ export async function getProductos(
     .from(productos)
     .innerJoin(tipos, eq(productos.tipoId, tipos.id))
     .where(and(...condiciones))
-    .orderBy(asc(tipos.orden), asc(productos.nombre))
+    .orderBy(asc(productos.orden), asc(productos.nombre))
     .$dynamic();
   if (filtro.limite) consulta = consulta.limit(filtro.limite);
 

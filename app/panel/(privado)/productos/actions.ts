@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq, inArray, lt, ne, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, lt, max, ne, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -12,6 +12,7 @@ import {
   productos,
   recetaItems,
 } from "@/lib/db/schema";
+import { reordenarIds } from "@/lib/negocio/listas";
 import { slugificar } from "@/lib/negocio/texto";
 
 export type CamposProducto =
@@ -137,7 +138,15 @@ export async function guardarProducto(
   await db.transaction(async (tx) => {
     let productoId = id;
     if (productoId === null) {
-      const [resultado] = await tx.insert(productos).values(valores).$returningId();
+      // Los nuevos van al final del catálogo.
+      const [{ ultimo }] = await tx
+        .select({ ultimo: max(productos.orden) })
+        .from(productos)
+        .where(eq(productos.activo, true));
+      const [resultado] = await tx
+        .insert(productos)
+        .values({ ...valores, orden: (ultimo ?? -1) + 1 })
+        .$returningId();
       productoId = resultado.id;
     } else {
       await tx.update(productos).set(valores).where(eq(productos.id, productoId));
@@ -168,6 +177,40 @@ export async function guardarProducto(
 
   revalidarTodo();
   redirect("/panel/productos?aviso=Producto%20guardado");
+}
+
+// Cambia de lugar un producto con el de al lado en el catálogo.
+export async function moverProducto(id: number, hacia: -1 | 1) {
+  await exigirSesion();
+  const validado = z
+    .object({
+      id: z.number().int().positive(),
+      hacia: z.union([z.literal(-1), z.literal(1)]),
+    })
+    .safeParse({ id, hacia });
+  if (!validado.success) return;
+
+  const lista = await db
+    .select({ id: productos.id, orden: productos.orden })
+    .from(productos)
+    .where(eq(productos.activo, true))
+    .orderBy(asc(productos.orden), asc(productos.nombre));
+  const nuevoOrden = reordenarIds(
+    lista.map((p) => p.id),
+    validado.data.id,
+    validado.data.hacia,
+  );
+  if (!nuevoOrden) return;
+
+  await db.transaction(async (tx) => {
+    for (const [orden, productoId] of nuevoOrden.entries()) {
+      // Solo se escriben los que cambian de lugar.
+      if (lista.find((p) => p.id === productoId)?.orden === orden) continue;
+      await tx.update(productos).set({ orden }).where(eq(productos.id, productoId));
+    }
+  });
+
+  revalidarTodo();
 }
 
 export async function desactivarProducto(id: number) {

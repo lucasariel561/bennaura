@@ -613,6 +613,7 @@ async function main() {
           precioVenta: prod.precioVenta,
           margenObjetivo: 0.5,
           stock: prod.stock,
+          orden: 100000, // al final del catálogo
           visible: false,
           sinStock: "por_encargo",
           activo: true,

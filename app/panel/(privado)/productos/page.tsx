@@ -6,6 +6,7 @@ import comun from "@/app/panel/(privado)/comun.module.css";
 import { db } from "@/lib/db";
 import { fotos, productos, tipos } from "@/lib/db/schema";
 import { formatoPesos } from "@/lib/negocio/dinero";
+import { BotonesOrden } from "./BotonesOrden";
 import styles from "./productos.module.css";
 
 export const metadata: Metadata = { title: "Productos — Panel Benn Aura" };
@@ -48,7 +49,7 @@ export default async function ProductosPage({
       .from(productos)
       .innerJoin(tipos, eq(productos.tipoId, tipos.id))
       .where(and(...condiciones))
-      .orderBy(asc(productos.nombre)),
+      .orderBy(asc(productos.orden), asc(productos.nombre)),
     db.select().from(tipos).orderBy(asc(tipos.orden), asc(tipos.nombre)),
     db
       .select({ productoId: fotos.productoId, url: fotos.url, orden: fotos.orden })
@@ -64,12 +65,18 @@ export default async function ProductosPage({
     }
   }
 
+  // Con un filtro puesto no se ve la lista entera, así que no se puede ordenar.
+  const ordenable = !q && !tipo;
+
   return (
     <div className={comun.contenedor}>
       <header>
         <div>
           <h1>Productos</h1>
-          <p>Lo que se ve en el catálogo, con su receta y su costo.</p>
+          <p>
+            Lo que se ve en el catálogo, con su receta y su costo. Las flechas
+            cambian el orden en que aparecen en el sitio.
+          </p>
         </div>
         <div className={comun.accionesForm}>
           <Link className={comun.enlaceAccion} href="/panel/productos/aumento">
@@ -113,6 +120,7 @@ export default async function ProductosPage({
           <table>
             <thead>
               <tr>
+                {ordenable ? <th>Orden</th> : null}
                 <th>Foto</th>
                 <th>Nombre</th>
                 <th>Tipo</th>
@@ -123,10 +131,20 @@ export default async function ProductosPage({
               </tr>
             </thead>
             <tbody>
-              {lista.map((producto) => {
+              {lista.map((producto, i) => {
                 const portada = portadas.get(producto.id);
                 return (
                   <tr key={producto.id}>
+                    {ordenable ? (
+                      <td>
+                        <BotonesOrden
+                          id={producto.id}
+                          nombre={producto.nombre}
+                          esPrimero={i === 0}
+                          esUltimo={i === lista.length - 1}
+                        />
+                      </td>
+                    ) : null}
                     <td>
                       {portada ? (
                         // eslint-disable-next-line @next/next/no-img-element
