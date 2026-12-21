@@ -53,3 +53,13 @@ export function fechaLarga(fecha: string): string {
     timeZone: "UTC",
   }).format(new Date(Date.UTC(anio, mes - 1, dia)));
 }
+
+// "2026-12-20" → "20/12/2026"
+export function fechaCorta(fecha: string): string {
+  const coincidencia = /^(\d{4})-(\d{2})-(\d{2})/.exec(fecha.trim());
+  if (!coincidencia) {
+    return fecha;
+  }
+  const [, anio, mes, dia] = coincidencia;
+  return `${dia}/${mes}/${anio}`;
+}

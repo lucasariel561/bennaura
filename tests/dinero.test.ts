@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  fechaCorta,
   fechaLarga,
   formatoPesos,
   hoyMendoza,
@@ -35,5 +36,12 @@ describe("fechaLarga", () => {
   it("muestra día y mes sin correrse de día", () => {
     expect(fechaLarga("2026-12-24")).toBe("24 de diciembre");
     expect(fechaLarga("2027-01-01")).toBe("1 de enero");
+  });
+});
+
+describe("fechaCorta", () => {
+  it("convierte AAAA-MM-DD a DD/MM/AAAA", () => {
+    expect(fechaCorta("2026-12-20")).toBe("20/12/2026");
+    expect(fechaCorta("2027-01-05")).toBe("05/01/2027");
   });
 });
