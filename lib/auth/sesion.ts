@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 
 export const NOMBRE_COOKIE_SESION = "sesion";
 const DURACION_SESION_SEGUNDOS = 60 * 60 * 24 * 30; // 30 días
+// Sin "mantener la sesión abierta": se cierra al cerrar el navegador, o a las 12 horas.
+const DURACION_SESION_CORTA_SEGUNDOS = 60 * 60 * 12;
 
 function obtenerSecreto(): Uint8Array {
   const secreto = process.env.SESSION_SECRET;
@@ -15,11 +17,14 @@ function obtenerSecreto(): Uint8Array {
   return new TextEncoder().encode(secreto);
 }
 
-export async function firmarTokenSesion(usuarioId: number): Promise<string> {
+export async function firmarTokenSesion(
+  usuarioId: number,
+  duracionSegundos = DURACION_SESION_SEGUNDOS,
+): Promise<string> {
   return new SignJWT({ usuarioId })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime("30d")
+    .setExpirationTime(`${duracionSegundos}s`)
     .sign(obtenerSecreto());
 }
 
@@ -48,22 +53,45 @@ export async function verificarTokenSesion(
   }
 }
 
-export async function crearSesion(usuarioId: number): Promise<void> {
-  const token = await firmarTokenSesion(usuarioId);
+export async function crearSesion(
+  usuarioId: number,
+  mantenerAbierta = true,
+): Promise<void> {
+  const token = await firmarTokenSesion(
+    usuarioId,
+    mantenerAbierta ? DURACION_SESION_SEGUNDOS : DURACION_SESION_CORTA_SEGUNDOS,
+  );
   const cookieStore = await cookies();
   cookieStore.set(NOMBRE_COOKIE_SESION, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
-    maxAge: DURACION_SESION_SEGUNDOS,
+    // Sin maxAge la cookie se borra al cerrar el navegador.
+    ...(mantenerAbierta ? { maxAge: DURACION_SESION_SEGUNDOS } : {}),
   });
 }
 
 export async function leerSesion(): Promise<{ usuarioId: number } | null> {
   const cookieStore = await cookies();
   const token = cookieStore.get(NOMBRE_COOKIE_SESION)?.value;
-  return verificarTokenSesion(token);
+  const sesion = await verificarTokenSesion(token);
+  if (!sesion) {
+    return null;
+  }
+  // Si el usuario se borró, su sesión deja de valer aunque la firma sea buena.
+  // Import dinámico: proxy.ts usa este archivo y no necesita la base.
+  const [{ db }, { usuarios }, { eq }] = await Promise.all([
+    import("@/lib/db"),
+    import("@/lib/db/schema"),
+    import("drizzle-orm"),
+  ]);
+  const [usuario] = await db
+    .select({ id: usuarios.id })
+    .from(usuarios)
+    .where(eq(usuarios.id, sesion.usuarioId))
+    .limit(1);
+  return usuario ? sesion : null;
 }
 
 export async function exigirSesion(): Promise<{ usuarioId: number }> {

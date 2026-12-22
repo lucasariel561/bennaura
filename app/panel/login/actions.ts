@@ -85,6 +85,6 @@ export async function iniciarSesionAction(
     };
   }
 
-  await crearSesion(usuario.id);
+  await crearSesion(usuario.id, formData.get("mantener") === "on");
   redirect("/panel");
 }

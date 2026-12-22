@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { iniciarSesionAction, type EstadoLogin } from "./actions";
 import styles from "./login.module.css";
 
@@ -11,6 +11,7 @@ export function LoginForm() {
     iniciarSesionAction,
     estadoInicial
   );
+  const [verClave, setVerClave] = useState(false);
 
   return (
     <form action={accion} className={styles.formulario} noValidate>
@@ -26,7 +27,7 @@ export function LoginForm() {
           id="email"
           name="email"
           type="email"
-          autoComplete="email"
+          autoComplete="username"
           defaultValue={estado.email ?? ""}
           required
           className={styles.entrada}
@@ -35,15 +36,31 @@ export function LoginForm() {
 
       <div className={styles.campo}>
         <label htmlFor="clave">Contraseña</label>
-        <input
-          id="clave"
-          name="clave"
-          type="password"
-          autoComplete="current-password"
-          required
-          className={styles.entrada}
-        />
+        <div className={styles.conBoton}>
+          <input
+            id="clave"
+            name="clave"
+            type={verClave ? "text" : "password"}
+            autoComplete="current-password"
+            required
+            className={styles.entrada}
+          />
+          <button
+            type="button"
+            className={styles.verClave}
+            aria-pressed={verClave}
+            aria-controls="clave"
+            onClick={() => setVerClave(!verClave)}
+          >
+            {verClave ? "Ocultar" : "Mostrar"}
+          </button>
+        </div>
       </div>
+
+      <label className={styles.casilla}>
+        <input type="checkbox" name="mantener" defaultChecked />
+        Mantener la sesión abierta
+      </label>
 
       <button type="submit" className={styles.boton} disabled={pendiente}>
         {pendiente ? "Entrando…" : "Entrar"}
