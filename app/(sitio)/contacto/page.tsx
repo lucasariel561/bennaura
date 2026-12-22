@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import {
+  IconoInstagram,
+  IconoWhatsApp,
+} from "@/components/sitio/IconosRedes";
 import styles from "@/components/sitio/paginas.module.css";
 import sitio from "@/components/sitio/sitio.module.css";
 import { formatoPesos } from "@/lib/negocio/dinero";
@@ -39,7 +43,10 @@ export default async function ContactoPage() {
       <dl className={styles.datos}>
         {numero ? (
           <div>
-            <dt>WhatsApp</dt>
+            <dt>
+              <IconoWhatsApp />
+              WhatsApp
+            </dt>
             <dd>
               <a href={linkWhatsApp(numero, "")}>{numero}</a>
             </dd>
@@ -47,7 +54,10 @@ export default async function ContactoPage() {
         ) : null}
         {instagram ? (
           <div>
-            <dt>Instagram</dt>
+            <dt>
+              <IconoInstagram />
+              Instagram
+            </dt>
             <dd>
               <a
                 href={`https://www.instagram.com/${encodeURIComponent(instagram)}/`}

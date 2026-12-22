@@ -333,8 +333,15 @@
   border-top: 1px solid var(--arena);
 }
 .datos dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: var(--oliva-t);
   font-size: 13.5px;
+}
+.datos dt svg {
+  flex: none;
+  color: var(--choco);
 }
 .datos dd {
   margin: 0;
@@ -438,7 +445,7 @@
     font-size: 48px;
   }
   .datos div {
-    grid-template-columns: 100px 1fr;
+    grid-template-columns: 116px 1fr;
   }
 }
 
